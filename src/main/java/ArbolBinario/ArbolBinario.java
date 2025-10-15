@@ -2,7 +2,7 @@ package ArbolBinario;
 
 public class ArbolBinario<T> {
 
-    Nodo raiz;
+    private Nodo<T> raiz;
 
     /**
      * Método constructor para la creación de un arbol binario vacío
@@ -29,7 +29,24 @@ public class ArbolBinario<T> {
      * instanciado el árbol
      */
     public void insert(T dato) {
-
+        if (dato instanceof Character) {
+            insertChar(raiz, (Character) dato);
+        } else if (dato instanceof Integer) {
+            insertInt(raiz, (Integer) dato);
+        } else {
+            throw new RuntimeException("Se debe ingresar un dato de tipo Character o Integer");
+        }
+    }
+    
+    private void insertChar(Nodo nodo, Character dato) {
+        Nodo nuevo = new Nodo<>(dato);
+        nodo = nuevo;
+        System.out.println(nodo);
+        System.out.println(raiz);
+    }
+    
+    private void insertInt(Nodo nodo, Integer dato) {
+        
     }
 
     /**
@@ -96,9 +113,6 @@ public class ArbolBinario<T> {
     }
     
     public Nodo getRaiz() {
-        if (raiz == null) {
-            throw new RuntimeException("El árbol binario está vacío");
-        }
         return raiz;
     }
 

@@ -2,7 +2,7 @@ package ArbolBinario;
 
 public class Nodo<T> {
     
-    T dato;
+    public T dato;
     Nodo izquierdo;
     Nodo derecho;
     
