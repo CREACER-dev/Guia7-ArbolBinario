@@ -94,6 +94,13 @@ public class ArbolBinario<T> {
     public void depthTree() {
         
     }
+    
+    public Nodo getRaiz() {
+        if (raiz == null) {
+            throw new RuntimeException("El árbol binario está vacío");
+        }
+        return raiz;
+    }
 
     /**
      * Método público para validar si el árbol está vacío o no
