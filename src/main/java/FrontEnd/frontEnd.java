@@ -11,6 +11,7 @@ public class frontEnd extends javax.swing.JFrame {
     public frontEnd() {
         initComponents();
         arbolInteger = new ArbolBinario<>();
+        /*
         arbolInteger.insert(50);
         arbolInteger.insert(30);
         arbolInteger.insert(70);
@@ -22,6 +23,7 @@ public class frontEnd extends javax.swing.JFrame {
         arbolInteger.insert(25);
         arbolInteger.insert(35);
         arbolInteger.insert(45);
+        */
         Cola<Integer> colaTemp = arbolInteger.inOrden();
         while(!colaTemp.isEmpty()) {
             System.out.print(colaTemp.pop().getDato());

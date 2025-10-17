@@ -32,8 +32,8 @@ public class ArbolBinario<T extends Comparable<T>> {
      * @param datos Arreglo de datos tipo T
      */
     public ArbolBinario(T[] datos) {
-        for (int i = 0; i < datos.length; i++) {
-            this.insert(datos[i]);
+        for (T dato : datos) {
+            insert(dato);
         }
     }
 
@@ -113,8 +113,23 @@ public class ArbolBinario<T extends Comparable<T>> {
      * Método público para recorrer el árbol binario en orden (Raiz – Izquierda
      * – Derecha)
      */
-    public void preOrden() {
+    public Cola<T> preOrden() {
+        Cola<T> colaTemp = new Cola<>();
+        preOrden(this.raiz);
+        while (!recorrido.isEmpty()) {
+            colaTemp.push(recorrido.pop().getDato());
+        }
+        return colaTemp;
+    }
 
+    private void preOrden(Nodo<T> nodo) {
+        if (nodo.izquierdo != null) {
+            inOrden(nodo.izquierdo);
+        }
+        recorrido.push(nodo.dato);
+        if (nodo.derecho != null) {
+            inOrden(nodo.derecho);
+        }
     }
 
     /**
