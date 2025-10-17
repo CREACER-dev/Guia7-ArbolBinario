@@ -1,14 +1,18 @@
 package ArbolBinario;
 
-public class ArbolBinario<T> {
+import ColaEnlazada.*;
+
+public class ArbolBinario<T extends Comparable<T>> {
 
     private Nodo<T> raiz;
+    private Cola<T> recorrido;
 
     /**
      * Método constructor para la creación de un arbol binario vacío
      */
     public ArbolBinario() {
         this.raiz = null;
+        this.recorrido = new Cola<>();
     }
 
     /**
@@ -22,6 +26,18 @@ public class ArbolBinario<T> {
     }
 
     /**
+     * Método constructor para la creación de un árbol binario a partir de un
+     * arreglo de datos T
+     *
+     * @param datos Arreglo de datos tipo T
+     */
+    public ArbolBinario(T[] datos) {
+        for (int i = 0; i < datos.length; i++) {
+            this.insert(datos[i]);
+        }
+    }
+
+    /**
      * Método público para la insersión de información en el arbol instanciado
      * (creado)
      *
@@ -29,24 +45,24 @@ public class ArbolBinario<T> {
      * instanciado el árbol
      */
     public void insert(T dato) {
-        if (dato instanceof Character) {
-            insertChar(raiz, (Character) dato);
-        } else if (dato instanceof Integer) {
-            insertInt(raiz, (Integer) dato);
-        } else {
-            throw new RuntimeException("Se debe ingresar un dato de tipo Character o Integer");
+        if (raiz == null) {
+            raiz = new Nodo<T>(dato);
+            return;
         }
+        insertDato(raiz, dato);
     }
-    
-    private void insertChar(Nodo nodo, Character dato) {
-        Nodo nuevo = new Nodo<>(dato);
-        nodo = nuevo;
-        System.out.println(nodo);
-        System.out.println(raiz);
-    }
-    
-    private void insertInt(Nodo nodo, Integer dato) {
-        
+
+    private Nodo<T> insertDato(Nodo<T> nodo, T dato) {
+        Nodo<T> nuevo = new Nodo<>(dato);
+        if (nodo == null) {
+            return nuevo;
+        }
+        if (dato.compareTo(nodo.dato) > 0) {
+            nodo.derecho = insertDato(nodo.derecho, dato);
+        } else {
+            nodo.izquierdo = insertDato(nodo.izquierdo, dato);
+        }
+        return nodo;
     }
 
     /**
@@ -71,47 +87,65 @@ public class ArbolBinario<T> {
     }
 
     /**
-     * Método público para recorrer el árbol binario en orden (Root – Left – Right)
+     * Método público para recorrer el árbol binario en orden (Izquierda – Raiz
+     * – Derecha)
+     */
+    public Cola<T> inOrden() {
+        Cola<T> colaTemp = new Cola<>();
+        inOrden(this.raiz);
+        while (!recorrido.isEmpty()) {
+            colaTemp.push(recorrido.pop().getDato());
+        }
+        return colaTemp;
+    }
+
+    private void inOrden(Nodo<T> nodo) {
+        if (nodo.izquierdo != null) {
+            inOrden(nodo.izquierdo);
+        }
+        recorrido.push(nodo.dato);
+        if (nodo.derecho != null) {
+            inOrden(nodo.derecho);
+        }
+    }
+
+    /**
+     * Método público para recorrer el árbol binario en orden (Raiz – Izquierda
+     * – Derecha)
      */
     public void preOrden() {
 
     }
 
     /**
-     * Método público para recorrer el árbol binario en orden (Left – Root – Right)
-     */
-    public void inOrden() {
-
-    }
-
-    /**
-     * Método público para recorrer el árbol binario en orden (Left – Right – Root)
+     * Método público para recorrer el árbol binario en orden (Izquierda –
+     * Derecha – Raiz)
      */
     public void postOrden() {
 
     }
-    
+
     /**
      * Método público para contar los nodos de un árbol binario
      */
     public void countNodos() {
-        
+
     }
-    
+
     /**
      * Método público para consultar la altura del árbol binario
      */
     public void height() {
-        
+
     }
-    
+
     /**
      * Método público para consultar la profundidad del árbol
      */
     public void depthTree() {
-        
+
     }
-    
+
     public Nodo getRaiz() {
         return raiz;
     }

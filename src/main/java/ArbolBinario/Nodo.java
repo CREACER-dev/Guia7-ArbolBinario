@@ -3,8 +3,8 @@ package ArbolBinario;
 public class Nodo<T> {
     
     public T dato;
-    Nodo izquierdo;
-    Nodo derecho;
+    public Nodo izquierdo;
+    public Nodo derecho;
     
     public Nodo(T dato) {
         this.dato = dato;

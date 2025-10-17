@@ -1,20 +1,32 @@
 package FrontEnd;
 
-import BackEnd.BackEnd;
+import ColaEnlazada.Cola;
 import ArbolBinario.*;
-import javax.swing.JOptionPane;
 
 public class frontEnd extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frontEnd.class.getName());
-    private BackEnd Arbol;
+    private ArbolBinario<Integer> arbolInteger;
 
     public frontEnd() {
         initComponents();
-        Arbol = new BackEnd();
-        Arbol.setLetras('u');
-        Arbol.setNumeros(123);
-        //System.out.println(((Nodo) Arbol.getLetras().getRaiz()).dato);
+        arbolInteger = new ArbolBinario<>();
+        arbolInteger.insert(50);
+        arbolInteger.insert(30);
+        arbolInteger.insert(70);
+        arbolInteger.insert(20);
+        arbolInteger.insert(40);
+        arbolInteger.insert(60);
+        arbolInteger.insert(80);
+        arbolInteger.insert(10);
+        arbolInteger.insert(25);
+        arbolInteger.insert(35);
+        arbolInteger.insert(45);
+        Cola<Integer> colaTemp = arbolInteger.inOrden();
+        while(!colaTemp.isEmpty()) {
+            System.out.print(colaTemp.pop().getDato());
+            System.out.print(", ");
+        }
     }
 
     @SuppressWarnings("unchecked")
