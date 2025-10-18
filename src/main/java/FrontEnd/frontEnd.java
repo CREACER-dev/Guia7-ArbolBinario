@@ -38,7 +38,14 @@ public class frontEnd extends javax.swing.JFrame {
             System.out.print(", ");
         }
         
-        Integer buscar = 101;
+        colaTemp = arbolInteger.levelOrder();
+        System.out.print("\nLevelOrder: ");
+        while(!colaTemp.isEmpty()) {
+            System.out.print(colaTemp.dequeue().getDato().dato);
+            System.out.print(", ");
+        }
+        
+        Integer buscar = 100;
         System.out.println("\nCantidad de nodos del arbol: " + arbolInteger.size());
         System.out.println("Buscando (" + buscar + "): " + arbolInteger.search(buscar).dato);
         System.out.println("Nivel de (" + buscar + "): " + arbolInteger.depth(buscar));

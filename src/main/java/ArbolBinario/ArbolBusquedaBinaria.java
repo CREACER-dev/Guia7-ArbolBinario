@@ -4,6 +4,10 @@ import ColaEnlazada.Cola;
 
 public class ArbolBusquedaBinaria<T extends Comparable<T>> {
 
+    public record Result<T>(int level, Nodo<T> nodo) {
+
+    }
+
     private Nodo<T> raiz;
 
     /**
@@ -163,6 +167,35 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
     }
 
     /**
+     * Método público para recorrer un árbol binario por niveles, primero la
+     * raiz y sus hijos
+     *
+     * @return Una cola
+     */
+    public Cola<Nodo<T>> levelOrder() {
+        if (isEmpty()) {
+            throw new RuntimeException("El arbol se encuentra vacío");
+        }
+        Cola<Nodo<T>> recorrido = new Cola<>();
+        Cola<Nodo<T>> pendiente = new Cola<>();
+        levelOrder(raiz, recorrido, pendiente);
+        return recorrido;
+    }
+    
+    private void levelOrder(Nodo<T> nodo, Cola<Nodo<T>> recorrido, Cola<Nodo<T>> pendiente) {
+        recorrido.queue(nodo);
+        if (nodo.izquierdo!=null) {
+            pendiente.queue(nodo.izquierdo);
+        }
+        if (nodo.derecho!=null) {
+            pendiente.queue(nodo.derecho);
+        }
+        if (!pendiente.isEmpty()) {
+            levelOrder(pendiente.dequeue().getDato(), recorrido, pendiente);
+        }
+    }
+
+    /**
      * Método público para contar los nodos de un árbol binario
      */
     public int size() {
@@ -176,6 +209,7 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      */
     public int height() {
         int cantidadNiveles = 0;
+
         return cantidadNiveles;
     }
 
@@ -193,10 +227,10 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
     private int depth(Nodo<T> nodo, T dato, int contador) {
         if (nodo != null) {
             if (dato.compareTo(nodo.dato) > 0) {
-                contador ++;
+                contador++;
                 return depth(nodo.derecho, dato, contador);
             } else if (dato.compareTo(nodo.dato) < 0) {
-                contador ++;
+                contador++;
                 return depth(nodo.izquierdo, dato, contador);
             } else {
                 return contador;
