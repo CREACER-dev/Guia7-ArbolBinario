@@ -51,7 +51,7 @@ public class Cola<T> {
      * Aumenta el tamanio de la cola conforme se vaya agregando elementos.
      * @param dato Recibe el dato del tipo con el que se instancio.
      */
-    public void push(T dato) {
+    public void queue(T dato) {
         Nodo<T> nuevo = new Nodo<>(dato);
         if (!this.isEmpty()) {
             ultimo.refSiguiente = nuevo;
@@ -62,7 +62,7 @@ public class Cola<T> {
         tamanio++;
     }
 
-    public Nodo<T> pop() {
+    public Nodo<T> dequeue() {
         if (this.isEmpty()) {
             throw new RuntimeException("La cola está vacía.");
         }
@@ -81,8 +81,12 @@ public class Cola<T> {
         }
         return primero;
     }
+    
+    public void clean(){
+        primero = null;
+    }
 
-    public int length() {
+    public int size() {
         if (this.isEmpty()) {
             throw new RuntimeException("La cola está vacía.");
         }

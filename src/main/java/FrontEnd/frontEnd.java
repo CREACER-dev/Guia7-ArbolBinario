@@ -1,34 +1,46 @@
 package FrontEnd;
 
-import ColaEnlazada.Cola;
 import ArbolBinario.*;
+import ColaEnlazada.Cola;
 
 public class frontEnd extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frontEnd.class.getName());
-    private ArbolBinario<Integer> arbolInteger;
+    private ArbolBusquedaBinaria<Integer> arbolInteger;
 
     public frontEnd() {
         initComponents();
-        arbolInteger = new ArbolBinario<>();
-        /*
-        arbolInteger.insert(50);
-        arbolInteger.insert(30);
-        arbolInteger.insert(70);
-        arbolInteger.insert(20);
-        arbolInteger.insert(40);
-        arbolInteger.insert(60);
-        arbolInteger.insert(80);
-        arbolInteger.insert(10);
-        arbolInteger.insert(25);
-        arbolInteger.insert(35);
-        arbolInteger.insert(45);
-        */
-        Cola<Integer> colaTemp = arbolInteger.inOrden();
+        arbolInteger = new ArbolBusquedaBinaria<>();
+        Integer[] insertInt= new Integer[] {55, 28, 70, 13, 33, 60, 90, 5, 20, 30, 38, 58, 63, 80, 100, 2, 10, 18, 25, 35, 40, 59, 62, 65, 75, 85, 95};
+        
+        for (Integer numero : insertInt) {
+            arbolInteger.insert(numero);
+        }        
+        
+        Cola<Nodo<Integer>> colaTemp = arbolInteger.inOrden();
+        System.out.print("InOrden: ");
         while(!colaTemp.isEmpty()) {
-            System.out.print(colaTemp.pop().getDato());
+            System.out.print(colaTemp.dequeue().getDato().dato);
             System.out.print(", ");
         }
+        
+        colaTemp = arbolInteger.preOrden();
+        System.out.print("\nPreOrden: ");
+        while(!colaTemp.isEmpty()) {
+            System.out.print(colaTemp.dequeue().getDato().dato);
+            System.out.print(", ");
+        }
+        
+        colaTemp = arbolInteger.postOrden();
+        System.out.print("\nPostOrden: ");
+        while(!colaTemp.isEmpty()) {
+            System.out.print(colaTemp.dequeue().getDato().dato);
+            System.out.print(", ");
+        }
+        
+        Integer buscar = 2;
+        System.out.println("\nCantidad de nodos del arbol: " + arbolInteger.size());
+        System.out.println("Buscando (" + buscar + "): " + arbolInteger.search(buscar).dato);
     }
 
     @SuppressWarnings("unchecked")

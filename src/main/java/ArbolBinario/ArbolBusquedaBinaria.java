@@ -1,18 +1,16 @@
 package ArbolBinario;
 
-import ColaEnlazada.*;
+import ColaEnlazada.Cola;
 
-public class ArbolBinario<T extends Comparable<T>> {
+public class ArbolBusquedaBinaria<T extends Comparable<T>> {
 
     private Nodo<T> raiz;
-    private Cola<T> recorrido;
 
     /**
      * Método constructor para la creación de un arbol binario vacío
      */
-    public ArbolBinario() {
+    public ArbolBusquedaBinaria() {
         this.raiz = null;
-        this.recorrido = new Cola<>();
     }
 
     /**
@@ -21,7 +19,7 @@ public class ArbolBinario<T extends Comparable<T>> {
      *
      * @param dato Se ingresa el dato con el que se inicializa el arbol
      */
-    public ArbolBinario(T dato) {
+    public ArbolBusquedaBinaria(T dato) {
         raiz = new Nodo<>(dato);
     }
 
@@ -31,7 +29,7 @@ public class ArbolBinario<T extends Comparable<T>> {
      *
      * @param datos Arreglo de datos tipo T
      */
-    public ArbolBinario(T[] datos) {
+    public ArbolBusquedaBinaria(T[] datos) {
         for (T dato : datos) {
             insert(dato);
         }
@@ -72,8 +70,24 @@ public class ArbolBinario<T extends Comparable<T>> {
      * instanciado el árbol
      * @return Retorna false si no se encuentra y true si se encuentra el dato
      */
-    public boolean search(T dato) {
-        return false;
+    public Nodo<T> search(T dato) {
+        if (isEmpty()) {
+            throw new RuntimeException("El arbol se encuentra vacío");
+        }
+        return search(raiz, dato);
+    }
+
+    private Nodo<T> search(Nodo<T> nodo, T dato) {
+        if (nodo != null) {
+            if (dato.compareTo(nodo.dato) > 0) {
+                return search(nodo.derecho, dato);
+            } else if (dato.compareTo(nodo.dato) < 0) {
+                return search(nodo.izquierdo, dato);
+            } else {
+                return nodo;
+            }
+        }
+        return null;
     }
 
     /**
@@ -81,8 +95,10 @@ public class ArbolBinario<T extends Comparable<T>> {
      *
      * @param dato Recibe como parámetro un dato del mismo tipo con el que fue
      * instanciado el árbol binario
+     * @param tipoBusqueda Recibe un valor entero de acuerdo al tipo de busque
+     * que se quiera implementar
      */
-    public void delete(T dato) {
+    public void delete(T dato, int tipoBusqueda) {
 
     }
 
@@ -90,22 +106,19 @@ public class ArbolBinario<T extends Comparable<T>> {
      * Método público para recorrer el árbol binario en orden (Izquierda – Raiz
      * – Derecha)
      */
-    public Cola<T> inOrden() {
-        Cola<T> colaTemp = new Cola<>();
-        inOrden(this.raiz);
-        while (!recorrido.isEmpty()) {
-            colaTemp.push(recorrido.pop().getDato());
-        }
+    public Cola<Nodo<T>> inOrden() {
+        Cola<Nodo<T>> colaTemp = new Cola<>();
+        inOrden(this.raiz, colaTemp);
         return colaTemp;
     }
 
-    private void inOrden(Nodo<T> nodo) {
+    private void inOrden(Nodo<T> nodo, Cola<Nodo<T>> cola) {
         if (nodo.izquierdo != null) {
-            inOrden(nodo.izquierdo);
+            inOrden(nodo.izquierdo, cola);
         }
-        recorrido.push(nodo.dato);
+        cola.queue(nodo);
         if (nodo.derecho != null) {
-            inOrden(nodo.derecho);
+            inOrden(nodo.derecho, cola);
         }
     }
 
@@ -113,22 +126,19 @@ public class ArbolBinario<T extends Comparable<T>> {
      * Método público para recorrer el árbol binario en orden (Raiz – Izquierda
      * – Derecha)
      */
-    public Cola<T> preOrden() {
-        Cola<T> colaTemp = new Cola<>();
-        preOrden(this.raiz);
-        while (!recorrido.isEmpty()) {
-            colaTemp.push(recorrido.pop().getDato());
-        }
+    public Cola<Nodo<T>> preOrden() {
+        Cola<Nodo<T>> colaTemp = new Cola<>();
+        preOrden(this.raiz, colaTemp);
         return colaTemp;
     }
 
-    private void preOrden(Nodo<T> nodo) {
+    private void preOrden(Nodo<T> nodo, Cola<Nodo<T>> cola) {
+        cola.queue(nodo);
         if (nodo.izquierdo != null) {
-            inOrden(nodo.izquierdo);
+            preOrden(nodo.izquierdo, cola);
         }
-        recorrido.push(nodo.dato);
         if (nodo.derecho != null) {
-            inOrden(nodo.derecho);
+            preOrden(nodo.derecho, cola);
         }
     }
 
@@ -136,29 +146,51 @@ public class ArbolBinario<T extends Comparable<T>> {
      * Método público para recorrer el árbol binario en orden (Izquierda –
      * Derecha – Raiz)
      */
-    public void postOrden() {
+    public Cola<Nodo<T>> postOrden() {
+        Cola<Nodo<T>> colaTemp = new Cola<>();
+        postOrden(this.raiz, colaTemp);
+        return colaTemp;
+    }
 
+    private void postOrden(Nodo<T> nodo, Cola<Nodo<T>> cola) {
+        if (nodo.izquierdo != null) {
+            postOrden(nodo.izquierdo, cola);
+        }
+        if (nodo.derecho != null) {
+            postOrden(nodo.derecho, cola);
+        }
+        cola.queue(nodo);
     }
 
     /**
      * Método público para contar los nodos de un árbol binario
      */
-    public void countNodos() {
-
+    public int size() {
+        int cantidadNodos = 0;
+        cantidadNodos = inOrden().size();
+        return cantidadNodos;
     }
 
     /**
      * Método público para consultar la altura del árbol binario
      */
-    public void height() {
-
+    public int height() {
+        int cantidadNiveles = 0;
+        return cantidadNiveles;
     }
 
     /**
-     * Método público para consultar la profundidad del árbol
+     * Método público para consultar la profundidad de un Nodo especifico
+     * respecto a la raiz
      */
-    public void depthTree() {
-
+    public int depth(T dato) {
+        int profundidad = 0;
+        /*
+        if(search(dato)) {
+            
+        }
+         */
+        return profundidad;
     }
 
     public Nodo getRaiz() {
