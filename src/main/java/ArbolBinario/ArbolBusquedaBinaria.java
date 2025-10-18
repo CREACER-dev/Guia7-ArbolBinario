@@ -184,16 +184,33 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      * respecto a la raiz
      */
     public int depth(T dato) {
-        int profundidad = 0;
-        /*
-        if(search(dato)) {
-            
+        if (isEmpty()) {
+            throw new RuntimeException("El arbol se encuentra vacío");
         }
-         */
-        return profundidad;
+        return depth(raiz, dato, 0);
     }
 
-    public Nodo getRaiz() {
+    private int depth(Nodo<T> nodo, T dato, int contador) {
+        if (nodo != null) {
+            if (dato.compareTo(nodo.dato) > 0) {
+                contador ++;
+                return depth(nodo.derecho, dato, contador);
+            } else if (dato.compareTo(nodo.dato) < 0) {
+                contador ++;
+                return depth(nodo.izquierdo, dato, contador);
+            } else {
+                return contador;
+            }
+        }
+        return 0;
+    }
+
+    /**
+     * Método encargado de retornar el nodo raíz del arbol
+     *
+     * @return Nodo<T>
+     */
+    public Nodo<T> getRaiz() {
         return raiz;
     }
 
