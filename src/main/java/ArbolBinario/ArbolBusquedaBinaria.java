@@ -102,27 +102,105 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      * @param tipoBusqueda Recibe un valor entero de acuerdo al tipo de busque
      * que se quiera implementar
      */
-    public void delete(T dato, int tipoBusqueda) {
+    public boolean removeNode(T dato) {
+        if (isEmpty()) {
+            throw new RuntimeException("El arbol se encuentra vacío");
+        }
+        Nodo<T> nodoRemove = search(dato);
+        if (nodoRemove != null) {
+            removeNode(nodoRemove);
+            return true;
+        }
+        return false;
+    }
 
+    private void removeNode(Nodo<T> nodoRemove) {
+        Nodo<T> nodoSucesor;
+        if (nodoRemove.derecho != null) {
+            nodoSucesor = nodoSucesor(nodoRemove.derecho);
+            T dato = nodoSucesor.dato;
+            removeNode(nodoSucesor);
+            nodoRemove.dato = dato;
+        } else { // es una hoja, buscar padre y borrar la referencia (hoja)
+            Nodo<T> padre = findParent(raiz, nodoRemove.dato);
+            if (padre.derecho != null) {
+                padre.derecho = null;
+            } else {
+                padre.izquierdo = null;
+            }
+        }
+    }
+
+    private Nodo<T> nodoSucesor(Nodo<T> nodo) {
+        Nodo<T> temp = nodo;
+        if (nodo.izquierdo != null) {
+            temp = nodoSucesor(nodo.izquierdo);
+        }
+        return temp;
+    }
+
+    /**
+     * Método públic para buscar el padre de un nodo, dado su dato. La búsqueda
+     * se hace por niveles (anchura)
+     *
+     * @param dato Ingresar el dato del cuál se desea saber su padre
+     * @return Retorna el nodo padre (referencia, no dato)
+     */
+    public Nodo<T> findParent(T dato) {
+        if (isEmpty()) {
+            throw new RuntimeException("El arbol se encuentra vacío");
+        }
+        return findParent(raiz, dato);
+    }
+
+    private Nodo<T> findParent(Nodo<T> nodo, T dato) {
+        Nodo<T> derecho = nodo.derecho;
+        Nodo<T> izquierdo = nodo.izquierdo;
+        if ((derecho != null && dato.compareTo(derecho.dato) == 0) || 
+                (izquierdo != null && dato.compareTo(izquierdo.dato) == 0)) {
+            return nodo; // retorna el nodo actual, siendo este el padre
+        }
+        if (derecho != null && dato.compareTo(nodo.dato) > 0) {
+            return findParent(derecho, dato); // retorna recurisvamente
+        }
+        if (izquierdo != null && dato.compareTo(nodo.dato) < 0) {
+            return findParent(izquierdo, dato); // retorna recurisivamente
+        }
+        return null; // retorna null si no se cumple ninguna de las anteriores, en ese caso no existe el dato
+    }
+    
+    private Nodo<T> findParent(Nodo<T> raiz, Nodo<T> dato) {
+        Nodo<T> derecho = raiz.derecho;
+        Nodo<T> izquierdo = raiz.izquierdo;
+        if ((derecho != null && dato == derecho) || (izquierdo != null && dato == izquierdo)) {
+            return raiz; // retorna el nodo actual, siendo este el padre
+        }
+        if (derecho != null && (dato.dato).compareTo(raiz.dato) > 0) {
+            return findParent(derecho, dato); // retorna recurisvamente
+        }
+        if (izquierdo != null && (dato.dato).compareTo(raiz.dato) < 0) {
+            return findParent(izquierdo, dato); // retorna recurisivamente
+        }
+        return null; // retorna null si no se cumple ninguna de las anteriores, en ese caso no existe el dato
     }
 
     /**
      * Método público para recorrer el árbol binario en orden (Izquierda – Raiz
      * – Derecha)
      */
-    public Cola<Nodo<T>> inOrden() {
+    public Cola<Nodo<T>> inOrder() {
         Cola<Nodo<T>> colaTemp = new Cola<>();
-        inOrden(this.raiz, colaTemp);
+        inOrder(this.raiz, colaTemp);
         return colaTemp;
     }
 
-    private void inOrden(Nodo<T> nodo, Cola<Nodo<T>> cola) {
+    private void inOrder(Nodo<T> nodo, Cola<Nodo<T>> cola) {
         if (nodo.izquierdo != null) {
-            inOrden(nodo.izquierdo, cola);
+            inOrder(nodo.izquierdo, cola);
         }
         cola.queue(nodo);
         if (nodo.derecho != null) {
-            inOrden(nodo.derecho, cola);
+            inOrder(nodo.derecho, cola);
         }
     }
 
@@ -130,19 +208,19 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      * Método público para recorrer el árbol binario en orden (Raiz – Izquierda
      * – Derecha)
      */
-    public Cola<Nodo<T>> preOrden() {
+    public Cola<Nodo<T>> preOrder() {
         Cola<Nodo<T>> colaTemp = new Cola<>();
-        preOrden(this.raiz, colaTemp);
+        preOrder(this.raiz, colaTemp);
         return colaTemp;
     }
 
-    private void preOrden(Nodo<T> nodo, Cola<Nodo<T>> cola) {
+    private void preOrder(Nodo<T> nodo, Cola<Nodo<T>> cola) {
         cola.queue(nodo);
         if (nodo.izquierdo != null) {
-            preOrden(nodo.izquierdo, cola);
+            preOrder(nodo.izquierdo, cola);
         }
         if (nodo.derecho != null) {
-            preOrden(nodo.derecho, cola);
+            preOrder(nodo.derecho, cola);
         }
     }
 
@@ -150,18 +228,18 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      * Método público para recorrer el árbol binario en orden (Izquierda –
      * Derecha – Raiz)
      */
-    public Cola<Nodo<T>> postOrden() {
+    public Cola<Nodo<T>> postOrder() {
         Cola<Nodo<T>> colaTemp = new Cola<>();
-        postOrden(this.raiz, colaTemp);
+        postOrder(this.raiz, colaTemp);
         return colaTemp;
     }
 
-    private void postOrden(Nodo<T> nodo, Cola<Nodo<T>> cola) {
+    private void postOrder(Nodo<T> nodo, Cola<Nodo<T>> cola) {
         if (nodo.izquierdo != null) {
-            postOrden(nodo.izquierdo, cola);
+            postOrder(nodo.izquierdo, cola);
         }
         if (nodo.derecho != null) {
-            postOrden(nodo.derecho, cola);
+            postOrder(nodo.derecho, cola);
         }
         cola.queue(nodo);
     }
@@ -181,13 +259,13 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
         levelOrder(raiz, recorrido, pendiente);
         return recorrido;
     }
-    
+
     private void levelOrder(Nodo<T> nodo, Cola<Nodo<T>> recorrido, Cola<Nodo<T>> pendiente) {
         recorrido.queue(nodo);
-        if (nodo.izquierdo!=null) {
+        if (nodo.izquierdo != null) {
             pendiente.queue(nodo.izquierdo);
         }
-        if (nodo.derecho!=null) {
+        if (nodo.derecho != null) {
             pendiente.queue(nodo.derecho);
         }
         if (!pendiente.isEmpty()) {
@@ -200,7 +278,7 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      */
     public int size() {
         int cantidadNodos = 0;
-        cantidadNodos = inOrden().size();
+        cantidadNodos = inOrder().size();
         return cantidadNodos;
     }
 

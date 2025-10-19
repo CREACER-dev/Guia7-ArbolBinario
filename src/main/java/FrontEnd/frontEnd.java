@@ -11,27 +11,29 @@ public class frontEnd extends javax.swing.JFrame {
     public frontEnd() {
         initComponents();
         arbolInteger = new ArbolBusquedaBinaria<>();
-        Integer[] insertInt= new Integer[] {55, 28, 70, 13, 33, 60, 90, 5, 20, 30, 38, 58, 63, 80, 100, 2, 10, 18, 25, 35, 40, 59, 62, 65, 75, 85, 95};
+        Integer[] insertInt= new Integer[] {
+            28, 55, 70, 13, 33, 60, 90, 5, 20, 30, 38, 63, 80, 100, 2, 10, 18, 25, 35, 40, 65, 75, 95
+        };
         
         for (Integer numero : insertInt) {
             arbolInteger.insert(numero);
         }        
         
-        Cola<Nodo<Integer>> colaTemp = arbolInteger.inOrden();
+        Cola<Nodo<Integer>> colaTemp = arbolInteger.inOrder();
         System.out.print("InOrden: ");
         while(!colaTemp.isEmpty()) {
             System.out.print(colaTemp.dequeue().getDato().dato);
             System.out.print(", ");
         }
         
-        colaTemp = arbolInteger.preOrden();
+        colaTemp = arbolInteger.preOrder();
         System.out.print("\nPreOrden: ");
         while(!colaTemp.isEmpty()) {
             System.out.print(colaTemp.dequeue().getDato().dato);
             System.out.print(", ");
         }
         
-        colaTemp = arbolInteger.postOrden();
+        colaTemp = arbolInteger.postOrder();
         System.out.print("\nPostOrden: ");
         while(!colaTemp.isEmpty()) {
             System.out.print(colaTemp.dequeue().getDato().dato);
@@ -49,6 +51,14 @@ public class frontEnd extends javax.swing.JFrame {
         System.out.println("\nCantidad de nodos del arbol: " + arbolInteger.size());
         System.out.println("Buscando (" + buscar + "): " + arbolInteger.search(buscar).dato);
         System.out.println("Nivel de (" + buscar + "): " + arbolInteger.depth(buscar));
+        arbolInteger.removeNode(28);
+        
+        colaTemp = arbolInteger.levelOrder();
+        System.out.print("\nLevelOrder: ");
+        while(!colaTemp.isEmpty()) {
+            System.out.print(colaTemp.dequeue().getDato().dato);
+            System.out.print(", ");
+        }
     }
 
     @SuppressWarnings("unchecked")
