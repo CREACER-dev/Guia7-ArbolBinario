@@ -122,11 +122,13 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
             removeNode(nodoSucesor);
             nodoRemove.dato = dato;
         } else { // es una hoja, buscar padre y borrar la referencia (hoja)
-            Nodo<T> padre = findParent(raiz, nodoRemove.dato);
-            if (padre.derecho != null) {
+            Nodo<T> padre = findParent(raiz, nodoRemove);
+            if (padre.derecho != null && padre.derecho == nodoRemove) {
                 padre.derecho = null;
-            } else {
+            } else if (padre.izquierdo != null && padre.izquierdo == nodoRemove) {
                 padre.izquierdo = null;
+            } else if (padre == nodoRemove) {
+                raiz = null;
             }
         }
     }
@@ -169,17 +171,20 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
         return null; // retorna null si no se cumple ninguna de las anteriores, en ese caso no existe el dato
     }
     
-    private Nodo<T> findParent(Nodo<T> raiz, Nodo<T> dato) {
+    private Nodo<T> findParent(Nodo<T> raiz, Nodo<T> findNodo) {
         Nodo<T> derecho = raiz.derecho;
         Nodo<T> izquierdo = raiz.izquierdo;
-        if ((derecho != null && dato == derecho) || (izquierdo != null && dato == izquierdo)) {
+        if (raiz == findNodo) {
+            return raiz;
+        }
+        if ((derecho != null && findNodo == derecho) || (izquierdo != null && findNodo == izquierdo)) {
             return raiz; // retorna el nodo actual, siendo este el padre
         }
-        if (derecho != null && (dato.dato).compareTo(raiz.dato) > 0) {
-            return findParent(derecho, dato); // retorna recurisvamente
+        if (derecho != null && (findNodo.dato).compareTo(raiz.dato) > 0) {
+            return findParent(derecho, findNodo); // retorna recurisvamente
         }
-        if (izquierdo != null && (dato.dato).compareTo(raiz.dato) < 0) {
-            return findParent(izquierdo, dato); // retorna recurisivamente
+        if (izquierdo != null && (findNodo.dato).compareTo(raiz.dato) < 0) {
+            return findParent(izquierdo, findNodo); // retorna recurisivamente
         }
         return null; // retorna null si no se cumple ninguna de las anteriores, en ese caso no existe el dato
     }
@@ -287,7 +292,13 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      */
     public int height() {
         int cantidadNiveles = 0;
-
+        Cola<Nodo<T>> inOrder = inOrder();
+        while(!inOrder.isEmpty()) {
+            Nodo<T> nodo = inOrder.dequeue().getDato();
+            if (depth(nodo.dato) > cantidadNiveles) {
+                cantidadNiveles = depth(nodo.dato);
+            }
+        }
         return cantidadNiveles;
     }
 
