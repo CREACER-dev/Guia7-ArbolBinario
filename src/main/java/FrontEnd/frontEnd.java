@@ -12,22 +12,11 @@ public class frontEnd extends javax.swing.JFrame {
         initComponents();
         arbolInteger = new ArbolBusquedaBinaria<>();
         Integer[] insertInt= new Integer[] {
-            28, 55//, 70, 13, 33, 60, 90, 76, 5, 20, 30, 38, 63, 80, 100, 2, 10, 18, 25, 35, 40, 65, 75, 95, 1000, 1, 0
+            28, 55, 70, 13, 33, 60, 90, 76, 5, 20, 30, 38, 63, 80, 100, 2, 10, 18, 25, 35, 40, 65, 75, 95, 1000, 1, 0
         };
         
         for (Integer numero : insertInt) {
             arbolInteger.insert(numero);
-        }
-        System.out.println("El arbol está vacío?: " + arbolInteger.isEmpty());
-        System.out.println("Nivel del arbol: " + arbolInteger.height());
-        arbolInteger.removeNode(28);
-        System.out.println("El arbol está vacío?: " + arbolInteger.isEmpty());
-        
-        Cola<Nodo<Integer>> colaTemp = arbolInteger.levelOrder();
-        System.out.print("\nLevelOrder: ");
-        while(!colaTemp.isEmpty()) {
-            System.out.print(colaTemp.dequeue().getDato().dato);
-            System.out.print(", ");
         }
     }
 
