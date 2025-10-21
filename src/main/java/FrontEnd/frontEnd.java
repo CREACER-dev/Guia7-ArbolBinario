@@ -1,7 +1,6 @@
 package FrontEnd;
 
 import ArbolBinario.*;
-import ColaEnlazada.Cola;
 
 public class frontEnd extends javax.swing.JFrame {
     
@@ -10,6 +9,10 @@ public class frontEnd extends javax.swing.JFrame {
 
     public frontEnd() {
         initComponents();
+        initMyComponents();
+    }
+    
+    private void initMyComponents(){
         arbolInteger = new ArbolBusquedaBinaria<>();
         Integer[] insertInt= new Integer[] {
             28, 55, 70, 13, 33, 60, 90, 76, 5, 20, 30, 38, 63, 80, 100, 2, 10, 18, 25, 35, 40, 65, 75, 95, 1000, 1, 0
