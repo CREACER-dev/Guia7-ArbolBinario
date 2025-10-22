@@ -1,6 +1,7 @@
 package FrontEnd;
 
 import ArbolBinario.ArbolBusquedaBinaria;
+import ColaEnlazada.Cola;
 
 public class Front extends javax.swing.JFrame {
     
@@ -12,14 +13,12 @@ public class Front extends javax.swing.JFrame {
     public Front() {
         initComponents();
         initMyComponents();
-        imprimirArbolNiveles();
+        imprimirArbolEntero(arbolEnteroB.levelOrder());
     }
 
     private void initMyComponents() {
         arbolEnteroB = new ArbolBusquedaBinaria<>();
         arbolArrayB = new ArbolBusquedaBinaria<>();
-        arbolEnteroF = new Arbol<>();
-        arbolArrayF = new Arbol<>();
         Integer[] insertInt = new Integer[]{
             28, 55, 70, 13, 33, 60, 90, 76, 5, 20, 30, 38, 63, 80, 100, 2, 10, 18, 25, 35, 40, 65, 75, 95, 1000, 1, 0
         };
@@ -27,11 +26,18 @@ public class Front extends javax.swing.JFrame {
         for (Integer numero : insertInt) {
             arbolEnteroB.insert(numero);
         }
+        System.out.println("Altura del árbol: " + arbolEnteroB.height());
+        System.out.println("Profundidad de: " + arbolEnteroB.depth(0));
     }
     
-    private void imprimirArbolNiveles(){
-        arbolEnteroF.setNivelArbol(arbolEnteroB.height());
+    private void imprimirArbolEntero(Cola<ArbolBinario.Nodo<Integer>> recorrido){
+        arbolEnteroF = new Arbol<>(arbolEnteroB, recorrido);
         jDesktopPane1.add(arbolEnteroF);
+    }
+    
+    private void imprimirArbolArray(Cola<ArbolBinario.Nodo<String>> recorrido){
+        arbolArrayF = new Arbol<>(arbolArrayB, recorrido);
+        jDesktopPane1.add(arbolArrayF);
     }
 
     @SuppressWarnings("unchecked")
@@ -52,30 +58,6 @@ public class Front extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Front.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Front.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Front.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Front.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new Front().setVisible(true);
