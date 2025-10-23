@@ -7,6 +7,7 @@ import javax.swing.JPanel;
 import ColaEnlazada.Cola;
 import ArbolBinario.ArbolBusquedaBinaria;
 import java.util.HashMap;
+import java.util.ArrayList;
 
 public class Arbol<T extends Comparable<T>> extends JPanel {
 
@@ -15,7 +16,7 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
     private int nivelArbol;
     private int diametro;
     private int espacioPorNivel;
-    private HashMap<Integer, Cola<ArbolBinario.Nodo<T>>> ordenPorNivel;
+    private HashMap<Integer, ArrayList<ArbolBinario.Nodo<T>>> ordenPorNivel;
     private Cola<ArbolBinario.Nodo<T>> recorrido;
     private ArbolBusquedaBinaria<T> arbol;
 
@@ -30,19 +31,19 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
     private void ordenarPorNivel() {
         Cola<ArbolBinario.Nodo<T>> temp = arbol.levelOrder();
         for (int i = 0; i <= arbol.height(); i++) {
-            Cola<ArbolBinario.Nodo<T>> colaTemp = new Cola<>();
+            ArrayList<ArbolBinario.Nodo<T>> arrayTemp = new ArrayList<>();
             int depth = i;
             while (depth == i) {
                 try {
                     ArbolBinario.Nodo<T> nodo = temp.dequeue().getDato();
-                    colaTemp.queue(temp.dequeue().getDato());
+                    arrayTemp.add(nodo);
                     depth = arbol.depth(temp.peek().getDato().dato);
                 } catch (java.lang.RuntimeException ex) {
                     System.out.println(ex);
                     break;
                 }
             }
-            ordenPorNivel.put(i, colaTemp);
+            ordenPorNivel.put(i, arrayTemp);
         }
     }
 
@@ -57,16 +58,6 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
             cantidadNodos += Math.pow(2, i);
         }
         return cantidadNodos;
-    }
-
-    private int ajusteHorizontal() {
-        int ajuste = getWidth() - ancho;
-        return (ajuste == 0 ? 30 : ajuste);
-    }
-    
-    private int ajusteVertical() {
-        int ajuste = getHeight() - alto;
-        return (ajuste == 0 ? 30 : ajuste);
     }
 
     private void nodo(Graphics2D g2d) {
@@ -99,6 +90,16 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
                     alto + (ajusteVertical() / 2)
             );
         }
+    }
+    
+    private int ajusteHorizontal() {
+        int ajuste = getWidth() - ancho;
+        return (ajuste == 0 ? 30 : ajuste);
+    }
+    
+    private int ajusteVertical() {
+        int ajuste = getHeight() - alto;
+        return (ajuste == 0 ? 30 : ajuste);
     }
 
     @Override
