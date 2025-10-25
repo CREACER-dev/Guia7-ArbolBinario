@@ -26,8 +26,14 @@ public class Front extends javax.swing.JFrame {
         for (Integer numero : insertInt) {
             arbolEnteroB.insert(numero);
         }
-        System.out.println("Altura del árbol: " + arbolEnteroB.height());
-        System.out.println("Profundidad de: " + arbolEnteroB.depth(0));
+        
+        Cola<ArbolBinario.Nodo<Integer>> colaTemp = arbolEnteroB.levelOrder();
+        System.out.println("Tamaño de la cola: " + colaTemp.size() + "\n");
+        while (!colaTemp.isEmpty()) {
+            System.out.print(colaTemp.dequeue().getDato().dato + ", ");
+        }
+        System.out.println("\nAltura del árbol: " + arbolEnteroB.height());
+        System.out.println("Profundidad de: " + arbolEnteroB.depth(76));
     }
     
     private void imprimirArbolEntero(Cola<ArbolBinario.Nodo<Integer>> recorrido){
