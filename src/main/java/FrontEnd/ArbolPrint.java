@@ -8,7 +8,7 @@ import ArbolBinario.ArbolBusquedaBinaria;
 import java.util.HashMap;
 import java.util.ArrayList;
 
-public class Arbol<T extends Comparable<T>> extends JPanel {
+public class ArbolPrint<T extends Comparable<T>> extends JPanel {
 
     private int ancho;
     private int alto;
@@ -20,9 +20,8 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
     private Cola<ArbolBinario.Nodo<T>> recorrido;
     private ArbolBusquedaBinaria<T> arbol;
 
-    public Arbol(ArbolBusquedaBinaria<T> arbol, Cola<ArbolBinario.Nodo<T>> recorrido) {
+    public ArbolPrint(ArbolBusquedaBinaria<T> arbol) {
         this.arbol = arbol;
-        this.recorrido = recorrido;
         ordenPorNivel = new HashMap<>();
         nivelArbol = arbol.height();
         cantidadNodos = getCantidadNodos();
@@ -79,7 +78,7 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
             //        ancho + (ajusteHorizontal() / 2),
             //        (ajusteVertical() / 2) + (espacioPorNivel * i)
             //);
-            g2d.drawString(Integer.toString(i), (ajusteHorizontal() / 2), (ajusteVertical() / 2) + (espacioPorNivel * i));
+            g2d.drawString(Integer.toString(i), (ajusteHorizontal() / 2), /*(ajusteVertical() / 2) + */(espacioPorNivel * i));
         }
         for (int i = 1; i < cantidadNodos; i++) {
             //g2d.drawLine(
@@ -88,7 +87,7 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
             //        (ajusteHorizontal() / 2) + (diametro * i),
             //        alto + (ajusteVertical() / 2)
             //);
-            g2d.drawString(Integer.toString(i + 1), (ajusteHorizontal() / 2) + (diametro * i), ajusteVertical() + 10);
+            g2d.drawString(Integer.toString(i + 1), (ajusteHorizontal() / 2) + (diametro * i), /*ajusteVertical() + */10);
         }
         for (int nivel = 0; nivel <= nivelArbol; nivel++) {
             int numeroNodo = 1;
@@ -97,7 +96,7 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
             while (numeroNodo <= Math.pow(2, nivel)) {
                 int temp = (numeroNodo - 1) * 2;
                 int posX = (ajusteHorizontal() / 2) + (((cantidadNodos - resto) / divisionNivel) * (diametro * (numeroNodo + (numeroNodo - 1)))) + (diametro * temp);
-                int posY = (ajusteVertical() / 2) + (espacioPorNivel * (nivel * 2));
+                int posY = /*(ajusteVertical() / 2) +*/ (espacioPorNivel * (nivel * 2));
                 g2d.drawRect(posX, posY, diametro, espacioPorNivel);
                 numeroNodo++;
             }
@@ -115,7 +114,8 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
     }
 
     private int getPosY(int nivel) {
-        return (ajusteVertical() / 2) + (espacioPorNivel * (nivel * 2));
+        //return (ajusteVertical() / 2) + (espacioPorNivel * (nivel * 2));
+        return (espacioPorNivel * (nivel * 2));
     }
 
     private int ajusteHorizontal() {
@@ -123,17 +123,19 @@ public class Arbol<T extends Comparable<T>> extends JPanel {
         return (ajuste == 0 ? 30 : ajuste);
     }
 
+    /*
     private int ajusteVertical() {
         int ajuste = getHeight() - alto;
         return (ajuste == 0 ? 30 : ajuste);
     }
+    */
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
         ancho = getWidth() - (getWidth() % cantidadNodos);
-        alto = getHeight() - (getHeight() % ((2 * nivelArbol) + 1));
+        alto = (getHeight() - 20) - (getHeight() % ((2 * nivelArbol) + 1));
         diametro = getDiametro();
         espacioPorNivel = alto / ((2 * nivelArbol) + 1);
 
