@@ -24,7 +24,9 @@ public class Board extends javax.swing.JFrame {
 
     public void graficarEntero() {
         ArbolPrint<Integer> printBoard = new ArbolPrint<>(arbolEntero);
+        jPanel1.removeAll();
         jPanel1.add(printBoard);
+        jPanel1.revalidate();
         jPanel1.repaint();
     }
     

@@ -20,7 +20,19 @@ public class Front extends javax.swing.JFrame {
     public Front() {
         setUndecorated(true);
         initComponents();
+        //prueba();
         initMyComponents();
+    }
+
+    private void prueba() {
+        //arbolEntero = new ArbolBusquedaBinaria<>();
+        Integer[] numeros = new Integer[]{
+            28, 55, 70, 13, 33, 60, 90, 76, 5, 20, 30, 38, 63, 80, 100, 2, 10, 18, 25, 35, 40, 65, 75, 95, 1000, 1, 0
+        };
+
+        for (int i = 0; i < numeros.length; i++) {
+            arbolEntero.insert(numeros[i]);
+        }
     }
 
     private void initMyComponents() {
@@ -505,38 +517,39 @@ public class Front extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextFieldIntegerActionPerformed
 
     private void jButtonRunIntegerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRunIntegerActionPerformed
-        String temp = jTextFieldInteger.getText();
-        if (!Validar.validarEntero(board.getJPanelPrincipal(), temp)) {
-            return;
-        }
+        //String temp = jTextFieldInteger.getText();
+        //if (!Validar.validarEntero(board.getJPanelPrincipal(), temp)) {
+        //    return;
+        //}
         switch (selectInteger) {
             case "Insertar dato":
-                arbolEntero.insert(Integer.parseInt(temp));
-                validarEstado();
+                //arbolEntero.insert(Integer.parseInt(temp));
+                //validarEstado();
+                prueba();
                 break;
             case "Buscar dato":
-                
+
                 break;
             case "Borrar dato":
-                
+
                 break;
             case "Altura del árbol":
-                
+
                 break;
             case "Nivel de un número":
-                
+
                 break;
             case "Recorrer In-Orden":
-                
+
                 break;
             case "Recorrer Pre-Orden":
-                
+
                 break;
             case "Recorrer Post-Orden":
-                
+
                 break;
             case "Recorrer Level-Orden":
-                
+
                 break;
         }
     }//GEN-LAST:event_jButtonRunIntegerActionPerformed

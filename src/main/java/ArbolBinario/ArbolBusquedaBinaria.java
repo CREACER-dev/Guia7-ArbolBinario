@@ -158,8 +158,8 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
     private Nodo<T> findParent(Nodo<T> nodo, T dato) {
         Nodo<T> derecho = nodo.derecho;
         Nodo<T> izquierdo = nodo.izquierdo;
-        if ((derecho != null && dato.compareTo(derecho.dato) == 0) || 
-                (izquierdo != null && dato.compareTo(izquierdo.dato) == 0)) {
+        if ((derecho != null && dato.compareTo(derecho.dato) == 0)
+                || (izquierdo != null && dato.compareTo(izquierdo.dato) == 0)) {
             return nodo; // retorna el nodo actual, siendo este el padre
         }
         if (derecho != null && dato.compareTo(nodo.dato) > 0) {
@@ -170,7 +170,7 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
         }
         return null; // retorna null si no se cumple ninguna de las anteriores, en ese caso no existe el dato
     }
-    
+
     private Nodo<T> findParent(Nodo<T> raiz, Nodo<T> findNodo) {
         Nodo<T> derecho = raiz.derecho;
         Nodo<T> izquierdo = raiz.izquierdo;
@@ -188,6 +188,55 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
         }
         return null; // retorna null si no se cumple ninguna de las anteriores, en ese caso no existe el dato
     }
+
+    /**
+     * Método público para buscar y encontrar la posición de un Nodo en su nivel
+     *
+     * @return Retorna la posición del dato en su nivel
+     */
+    public int findPosNodo(T dato) {
+        if (isEmpty()) {
+            throw new RuntimeException("El arbol se encuentra vacío");
+        }
+        return findPosNodo(raiz, search(dato), 1);
+    }
+
+    public int findPosNodo(Nodo<T> raiz, Nodo<T> findNodo, int pos) {
+        T datoRaiz = raiz.dato;
+        T datoFindNodo = findNodo.dato;
+        if (raiz == findNodo) {
+            return pos;
+        }
+        if (datoFindNodo.compareTo(datoRaiz) > 0) {
+            return findPosNodo(raiz.derecho, findNodo, pos * 2);
+        }
+        if (datoFindNodo.compareTo(datoRaiz) < 0) {
+            return findPosNodo(raiz.izquierdo, findNodo, pos * 2 - 1);
+        }
+        return pos;
+    }
+    
+    /*
+    public int findPosNodo(T dato) {
+    Nodo<T> nodo = search(dato);
+    if (nodo == null) throw new RuntimeException("Nodo no encontrado");
+    int nivel = depth(dato);
+    return findPosNodo(raiz, dato, 1, nivel); // posición base = 1
+}
+
+private int findPosNodo(Nodo<T> raiz, T dato, int pos, int nivelRestante) {
+    if (raiz == null) return -1;
+    if (raiz.dato.equals(dato)) return pos;
+
+    if (dato.compareTo(raiz.dato) < 0) {
+        // va a la izquierda → posición = pos * 2 - 1
+        return findPosNodo(raiz.izquierdo, dato, pos * 2 - 1, nivelRestante - 1);
+    } else {
+        // va a la derecha → posición = pos * 2
+        return findPosNodo(raiz.derecho, dato, pos * 2, nivelRestante - 1);
+    }
+}
+    */
 
     /**
      * Método público para recorrer el árbol binario en orden (Izquierda – Raiz
@@ -293,7 +342,7 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
     public int height() {
         int cantidadNiveles = 0;
         Cola<Nodo<T>> inOrder = inOrder();
-        while(!inOrder.isEmpty()) {
+        while (!inOrder.isEmpty()) {
             Nodo<T> nodo = inOrder.dequeue().getDato();
             if (depth(nodo.dato) > cantidadNiveles) {
                 cantidadNiveles = depth(nodo.dato);

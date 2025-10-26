@@ -11,6 +11,7 @@ public class Nodo<T> {
     int diametro;
     int centroX;
     int centroY;
+    int posInLevel;
     
     public Nodo(T dato) {
         this.dato = dato;
@@ -18,7 +19,8 @@ public class Nodo<T> {
         this.derecho = null;
     }
     
-    public void setDatosPos(int posX, int posY, int diametro){
+    public void setDatosPos( int posInLevel, int posX, int posY, int diametro){
+        this.posInLevel = posInLevel;
         this.posX = posX;
         this.posY = posY;
         this.diametro = diametro;

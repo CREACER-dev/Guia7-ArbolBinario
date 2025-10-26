@@ -63,7 +63,7 @@ public class Cola<T> {
     }
 
     public Nodo<T> dequeue() {
-        if (this.isEmpty()) {
+        if (isEmpty()) {
             throw new RuntimeException("La cola está vacía.");
         }
         Nodo<T> eliminado = primero;
@@ -76,7 +76,7 @@ public class Cola<T> {
     }
 
     public Nodo<T> peek() {
-        if (this.isEmpty()) {
+        if (isEmpty()) {
             throw new RuntimeException("La cola está vacía.");
         }
         return primero;
@@ -87,7 +87,7 @@ public class Cola<T> {
     }
 
     public int size() {
-        if (this.isEmpty()) {
+        if (isEmpty()) {
             throw new RuntimeException("La cola está vacía.");
         }
         return tamanio;
