@@ -1,17 +1,22 @@
 package FrontEnd;
 
 import ArbolBinario.ArbolBusquedaBinaria;
+import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Point;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import Common.*;
 
 public class Front extends javax.swing.JFrame {
-    
+
     private ArbolBusquedaBinaria<Integer> arbolEntero;
     private ArbolBusquedaBinaria<String> arbolArreglo;
-    private String enGrafica = null;
+    private String selectInteger;
+    private String selectString;
+    private String enGrafica = "";
     private Board board;
-  
+
     public Front() {
         setUndecorated(true);
         initComponents();
@@ -25,8 +30,26 @@ public class Front extends javax.swing.JFrame {
         board = new Board(this, arbolEntero, arbolArreglo);
         Point posBoard = board.getLocation();
         Dimension tamBoard = board.getSize();
-        setLocation(posBoard.x + 10, (posBoard.y + tamBoard.height) - 6);
+        setLocation(posBoard.x + 10, (posBoard.y + tamBoard.height));
         board.setVisible(true);
+    }
+
+    private void cambioCard(JPanel jPanel, String card) {
+        CardLayout cardH = (CardLayout) jPanel.getLayout();
+        cardH.show(jPanel, card);
+    }
+
+    private void validarEstado() {
+        switch (enGrafica) {
+            case "Integer":
+                board.graficarEntero();
+                break;
+            case "String":
+                board.graficarArreglo();
+                break;
+            default:
+                break;
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -57,7 +80,7 @@ public class Front extends javax.swing.JFrame {
         jButtonGraficarString = new javax.swing.JButton();
         jPanel19 = new javax.swing.JPanel();
         jComboBoxString = new javax.swing.JComboBox<>();
-        jPanel1CardString = new javax.swing.JPanel();
+        jPanelCardString = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
         jPanel17 = new javax.swing.JPanel();
@@ -75,7 +98,7 @@ public class Front extends javax.swing.JFrame {
 
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Árbol Búsqueda Binaria", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Poppins", 1, 14))); // NOI18N
 
-        jPanel2.setLayout(new java.awt.GridLayout());
+        jPanel2.setLayout(new java.awt.GridLayout(1, 0));
 
         jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Integer", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Poppins", 0, 12))); // NOI18N
         jPanel3.setLayout(new java.awt.GridLayout(0, 1));
@@ -102,13 +125,14 @@ public class Front extends javax.swing.JFrame {
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButtonGraficarInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jButtonGraficarInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         jPanel7.add(jPanel6, java.awt.BorderLayout.LINE_END);
 
         jComboBoxInteger.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
+            "Seleccionar",
             "Insertar dato",
             "Buscar dato",
             "Borrar dato",
@@ -131,14 +155,14 @@ public class Front extends javax.swing.JFrame {
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jComboBoxInteger, 0, 429, Short.MAX_VALUE)
+                .addComponent(jComboBoxInteger, 0, 176, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jComboBoxInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jComboBoxInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -152,14 +176,14 @@ public class Front extends javax.swing.JFrame {
         jPanel20.setLayout(jPanel20Layout);
         jPanel20Layout.setHorizontalGroup(
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 541, Short.MAX_VALUE)
+            .addGap(0, 288, Short.MAX_VALUE)
         );
         jPanel20Layout.setVerticalGroup(
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 98, Short.MAX_VALUE)
+            .addGap(0, 40, Short.MAX_VALUE)
         );
 
-        jPanelCardInteger.add(jPanel20, "card4");
+        jPanelCardInteger.add(jPanel20, "cardVacio");
 
         jPanel15.setLayout(new java.awt.BorderLayout());
 
@@ -182,7 +206,7 @@ public class Front extends javax.swing.JFrame {
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel8Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButtonRunInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jButtonRunInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -200,13 +224,13 @@ public class Front extends javax.swing.JFrame {
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel12Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTextFieldInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 435, Short.MAX_VALUE))
+                .addComponent(jTextFieldInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 182, Short.MAX_VALUE))
         );
         jPanel12Layout.setVerticalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel12Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTextFieldInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jTextFieldInteger, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -225,14 +249,14 @@ public class Front extends javax.swing.JFrame {
             jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel16Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 529, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 276, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel16Layout.setVerticalGroup(
             jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel16Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -267,13 +291,14 @@ public class Front extends javax.swing.JFrame {
             jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel18Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButtonGraficarString, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jButtonGraficarString, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         jPanel11.add(jPanel18, java.awt.BorderLayout.LINE_END);
 
         jComboBoxString.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
+            "Seleccionar",
             "Insertar dato",
             "Buscar dato",
             "Borrar dato",
@@ -296,14 +321,14 @@ public class Front extends javax.swing.JFrame {
             jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel19Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jComboBoxString, 0, 429, Short.MAX_VALUE)
+                .addComponent(jComboBoxString, 0, 176, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel19Layout.setVerticalGroup(
             jPanel19Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel19Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jComboBoxString, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jComboBoxString, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -311,20 +336,20 @@ public class Front extends javax.swing.JFrame {
 
         jPanel4.add(jPanel11);
 
-        jPanel1CardString.setLayout(new java.awt.CardLayout());
+        jPanelCardString.setLayout(new java.awt.CardLayout());
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
         jPanel9Layout.setHorizontalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 541, Short.MAX_VALUE)
+            .addGap(0, 288, Short.MAX_VALUE)
         );
         jPanel9Layout.setVerticalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 98, Short.MAX_VALUE)
+            .addGap(0, 40, Short.MAX_VALUE)
         );
 
-        jPanel1CardString.add(jPanel9, "card4");
+        jPanelCardString.add(jPanel9, "cardVacio");
 
         jPanel13.setLayout(new java.awt.BorderLayout());
 
@@ -347,7 +372,7 @@ public class Front extends javax.swing.JFrame {
             jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel17Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButtonRunString, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jButtonRunString, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -365,19 +390,19 @@ public class Front extends javax.swing.JFrame {
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTextFieldString, javax.swing.GroupLayout.DEFAULT_SIZE, 435, Short.MAX_VALUE))
+                .addComponent(jTextFieldString, javax.swing.GroupLayout.DEFAULT_SIZE, 182, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTextFieldString, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
+                .addComponent(jTextFieldString, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         jPanel13.add(jPanel5, java.awt.BorderLayout.CENTER);
 
-        jPanel1CardString.add(jPanel13, "runString");
+        jPanelCardString.add(jPanel13, "runString");
 
         jTextAreaString.setColumns(20);
         jTextAreaString.setRows(5);
@@ -390,20 +415,20 @@ public class Front extends javax.swing.JFrame {
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel14Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 529, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 276, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel14Layout.setVerticalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel14Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane2)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        jPanel1CardString.add(jPanel14, "texAreaString");
+        jPanelCardString.add(jPanel14, "texAreaString");
 
-        jPanel4.add(jPanel1CardString);
+        jPanel4.add(jPanelCardString);
 
         jPanel2.add(jPanel4);
 
@@ -411,11 +436,11 @@ public class Front extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1103, Short.MAX_VALUE)
+            .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 597, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
         );
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
@@ -424,15 +449,54 @@ public class Front extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jComboBoxIntegerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxIntegerActionPerformed
-        // TODO add your handling code here:
+        selectInteger = (String) jComboBoxInteger.getSelectedItem();
+        switch (selectInteger) {
+            case "Insertar dato":
+                cambioCard(jPanelCardInteger, "runInteger");
+                break;
+            case "Buscar dato":
+                cambioCard(jPanelCardInteger, "runInteger");
+                break;
+            case "Borrar dato":
+                cambioCard(jPanelCardInteger, "runInteger");
+                break;
+            case "Altura del árbol":
+                cambioCard(jPanelCardInteger, "textAreaInteger");
+                break;
+            case "Nivel de un número":
+                cambioCard(jPanelCardInteger, "textAreaInteger");
+                break;
+            case "Recorrer In-Orden":
+                cambioCard(jPanelCardInteger, "textAreaInteger");
+                break;
+            case "Recorrer Pre-Orden":
+                cambioCard(jPanelCardInteger, "textAreaInteger");
+                break;
+            case "Recorrer Post-Orden":
+                cambioCard(jPanelCardInteger, "textAreaInteger");
+                break;
+            case "Recorrer Level-Orden":
+                cambioCard(jPanelCardInteger, "textAreaInteger");
+                break;
+            default:
+                cambioCard(jPanelCardInteger, "cardVacio");
+                break;
+        }
     }//GEN-LAST:event_jComboBoxIntegerActionPerformed
 
     private void jButtonGraficarIntegerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGraficarIntegerActionPerformed
         if (!arbolEntero.isEmpty()) {
             enGrafica = "Integer";
             jButtonGraficarInteger.setEnabled(false);
+            jButtonGraficarString.setEnabled(true);
+            board.graficarEntero();
         } else {
-            JOptionPane.showMessageDialog(board.getJPanelPrincipal(), evt);
+            JOptionPane.showMessageDialog(
+                    board.getJPanelPrincipal(),
+                    "No se puede graficar, el árbol está vacío",
+                    "Alerta",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
         }
     }//GEN-LAST:event_jButtonGraficarIntegerActionPerformed
 
@@ -441,15 +505,92 @@ public class Front extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextFieldIntegerActionPerformed
 
     private void jButtonRunIntegerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRunIntegerActionPerformed
-        // TODO add your handling code here:
+        String temp = jTextFieldInteger.getText();
+        if (!Validar.validarEntero(board.getJPanelPrincipal(), temp)) {
+            return;
+        }
+        switch (selectInteger) {
+            case "Insertar dato":
+                arbolEntero.insert(Integer.parseInt(temp));
+                validarEstado();
+                break;
+            case "Buscar dato":
+                
+                break;
+            case "Borrar dato":
+                
+                break;
+            case "Altura del árbol":
+                
+                break;
+            case "Nivel de un número":
+                
+                break;
+            case "Recorrer In-Orden":
+                
+                break;
+            case "Recorrer Pre-Orden":
+                
+                break;
+            case "Recorrer Post-Orden":
+                
+                break;
+            case "Recorrer Level-Orden":
+                
+                break;
+        }
     }//GEN-LAST:event_jButtonRunIntegerActionPerformed
 
     private void jComboBoxStringActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxStringActionPerformed
-        // TODO add your handling code here:
+        selectString = (String) jComboBoxString.getSelectedItem();
+        switch (selectString) {
+            case "Insertar dato":
+                cambioCard(jPanelCardString, "runString");
+                break;
+            case "Buscar dato":
+                cambioCard(jPanelCardString, "runString");
+                break;
+            case "Borrar dato":
+                cambioCard(jPanelCardString, "runString");
+                break;
+            case "Altura del árbol":
+                cambioCard(jPanelCardString, "texAreaString");
+                break;
+            case "Nivel de un número":
+                cambioCard(jPanelCardString, "texAreaString");
+                break;
+            case "Recorrer In-Orden":
+                cambioCard(jPanelCardString, "texAreaString");
+                break;
+            case "Recorrer Pre-Orden":
+                cambioCard(jPanelCardString, "texAreaString");
+                break;
+            case "Recorrer Post-Orden":
+                cambioCard(jPanelCardString, "texAreaString");
+                break;
+            case "Recorrer Level-Orden":
+                cambioCard(jPanelCardString, "texAreaString");
+                break;
+            default:
+                cambioCard(jPanelCardString, "cardVacio");
+                break;
+        }
     }//GEN-LAST:event_jComboBoxStringActionPerformed
 
     private void jButtonGraficarStringActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGraficarStringActionPerformed
-        // TODO add your handling code here:
+        if (!arbolArreglo.isEmpty()) {
+            enGrafica = "String";
+            jButtonGraficarString.setEnabled(false);
+            jButtonGraficarInteger.setEnabled(true);
+            board.graficarArreglo();
+        } else {
+            JOptionPane.showMessageDialog(
+                    board.getJPanelPrincipal(),
+                    "No se puede graficar, el árbol está vacío",
+                    "Alerta",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
     }//GEN-LAST:event_jButtonGraficarStringActionPerformed
 
     private void jTextFieldStringActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldStringActionPerformed
@@ -486,7 +627,6 @@ public class Front extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel19;
-    private javax.swing.JPanel jPanel1CardString;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel20;
     private javax.swing.JPanel jPanel3;
@@ -497,6 +637,7 @@ public class Front extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JPanel jPanelCardInteger;
+    private javax.swing.JPanel jPanelCardString;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextArea jTextAreaInteger;

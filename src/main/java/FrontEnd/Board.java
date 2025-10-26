@@ -22,14 +22,16 @@ public class Board extends javax.swing.JFrame {
         this.principal = principal;
     }
 
-    public void imprimirEntero() {
+    public void graficarEntero() {
         ArbolPrint<Integer> printBoard = new ArbolPrint<>(arbolEntero);
         jPanel1.add(printBoard);
+        jPanel1.repaint();
     }
     
-    public void imprimirArreglo() {
+    public void graficarArreglo() {
         ArbolPrint<String> printBoard = new ArbolPrint<>(arbolArreglo);
         jPanel1.add(printBoard);
+        jPanel1.repaint();
     }
     
     public JPanel getJPanelPrincipal() {
@@ -39,7 +41,7 @@ public class Board extends javax.swing.JFrame {
     private void resize() {
         Point posBoard = this.getLocation();
         Dimension tamBoard = this.getSize();
-        principal.setLocation(posBoard.x + 10, (posBoard.y + tamBoard.height) - 6);
+        principal.setLocation(posBoard.x + 10, (posBoard.y + tamBoard.height));
         principal.toFront();
     }
 
@@ -52,7 +54,6 @@ public class Board extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1000, 1000));
         setMinimumSize(new java.awt.Dimension(800, 600));
-        setPreferredSize(new java.awt.Dimension(800, 600));
         addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentHidden(java.awt.event.ComponentEvent evt) {
                 formComponentHidden(evt);
