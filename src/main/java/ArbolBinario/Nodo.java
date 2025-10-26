@@ -12,6 +12,7 @@ public class Nodo<T> {
     int centroX;
     int centroY;
     int posInLevel;
+    int espacioPorNivel;
     
     public Nodo(T dato) {
         this.dato = dato;
@@ -19,17 +20,18 @@ public class Nodo<T> {
         this.derecho = null;
     }
     
-    public void setDatosPos( int posInLevel, int posX, int posY, int diametro){
+    public void setDatosPos( int posInLevel, int posX, int posY, int diametro, int espacioPorNivel){
         this.posInLevel = posInLevel;
         this.posX = posX;
         this.posY = posY;
         this.diametro = diametro;
+        this.espacioPorNivel = espacioPorNivel;
         getCentro();
     }
     
     private void getCentro() {
         centroX = posX + (diametro / 2);
-        centroY = posY + (diametro / 2);
+        centroY = posY + (espacioPorNivel / 2);
     }
     
     public int getPosX() {
@@ -50,5 +52,9 @@ public class Nodo<T> {
     
     public int getPosInLevel() {
         return posInLevel;
+    }
+    
+    public int getEspacioPorNivel() {
+        return espacioPorNivel;
     }
 }

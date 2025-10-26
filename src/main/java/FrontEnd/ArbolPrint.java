@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import javax.swing.JPanel;
 import ColaEnlazada.Cola;
 import ArbolBinario.ArbolBusquedaBinaria;
+import java.awt.FontMetrics;
 import java.util.HashMap;
 import java.util.ArrayList;
 
@@ -52,16 +53,29 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
                 int posInLevel = arbol.findPosNodo(arbol.getRaiz(), nodo, 1);
                 int posX = getPosX(nivel, posInLevel);
                 int posY = getPosY(nivel);
-                nodo.setDatosPos(posInLevel, posX, posY, diametro);
+                nodo.setDatosPos(posInLevel, posX, posY, diametro, espacioPorNivel);
             }
         }
     }
-    
+
     private void graficarNodos(Graphics2D g2d) {
         Cola<ArbolBinario.Nodo<T>> temp = arbol.levelOrder();
         while (!temp.isEmpty()) {
             ArbolBinario.Nodo<T> nodo = temp.dequeue().getDato();
-            g2d.fillRect(nodo.getPosX(), nodo.getPosY(), diametro, espacioPorNivel);
+            g2d.drawRect(nodo.getPosX(), nodo.getPosY(), diametro, espacioPorNivel);
+            g2d.drawLine(
+                    nodo.getCentroX(),
+                    nodo.getPosY(),
+                    nodo.getCentroX(),
+                    nodo.getPosY() + espacioPorNivel
+            );
+            g2d.drawLine(
+                    nodo.getPosX(),
+                    nodo.getCentroY(),
+                    nodo.getPosX() + diametro,
+                    nodo.getCentroY()
+            );
+            g2d.drawString((nodo.dato).toString(), nodo.getCentroX(), nodo.getCentroY());
         }
     }
 
@@ -99,6 +113,12 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         return ajuste;
     }
 
+    private void getTamanioLetras(Graphics2D g2d) {
+        FontMetrics fm = g2d.getFontMetrics();
+        anchoLetras = fm.stringWidth();
+        altoLetras = fm.getHeight();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -121,7 +141,7 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
     }
 }
 
-    /*
+/*
     private void dividirTablero(Graphics2D g2d) {
         int niveles = (2 * nivelArbol) + 1;
         for (int i = 1; i <= niveles; i++) {
@@ -145,4 +165,4 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         }
         g2d.fillRect(getPosX(0, 1), getPosY(0), diametro, espacioPorNivel);
     }
-    */
+ */
