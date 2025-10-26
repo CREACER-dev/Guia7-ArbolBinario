@@ -517,15 +517,15 @@ public class Front extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextFieldIntegerActionPerformed
 
     private void jButtonRunIntegerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRunIntegerActionPerformed
-        //String temp = jTextFieldInteger.getText();
-        //if (!Validar.validarEntero(board.getJPanelPrincipal(), temp)) {
-        //    return;
-        //}
+        String temp = jTextFieldInteger.getText();
+        if (!Validar.validarEntero(board.getJPanelPrincipal(), temp)) {
+            return;
+        }
         switch (selectInteger) {
             case "Insertar dato":
-                //arbolEntero.insert(Integer.parseInt(temp));
-                //validarEstado();
-                prueba();
+                arbolEntero.insert(Integer.parseInt(temp));
+                validarEstado();
+                //prueba();
                 break;
             case "Buscar dato":
 

@@ -31,4 +31,24 @@ public class Nodo<T> {
         centroX = posX + (diametro / 2);
         centroY = posY + (diametro / 2);
     }
+    
+    public int getPosX() {
+        return posX;
+    }
+    
+    public int getPosY() {
+        return posY;
+    }
+    
+    public int getCentroX() {
+        return centroX;
+    }
+    
+    public int getCentroY() {
+        return centroY;
+    }
+    
+    public int getPosInLevel() {
+        return posInLevel;
+    }
 }
