@@ -59,10 +59,15 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
     }
 
     private void graficarNodos(Graphics2D g2d) {
+        FontMetrics fm = g2d.getFontMetrics();
+        int altoLetras = fm.getHeight();
+        int anchoLetras;
         Cola<ArbolBinario.Nodo<T>> temp = arbol.levelOrder();
         while (!temp.isEmpty()) {
             ArbolBinario.Nodo<T> nodo = temp.dequeue().getDato();
             g2d.drawRect(nodo.getPosX(), nodo.getPosY(), diametro, espacioPorNivel);
+            graficarLinea(g2d, nodo);
+            /* Se comentan línas de prueba para centrar las letras
             g2d.drawLine(
                     nodo.getCentroX(),
                     nodo.getPosY(),
@@ -75,7 +80,24 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
                     nodo.getPosX() + diametro,
                     nodo.getCentroY()
             );
-            g2d.drawString((nodo.dato).toString(), nodo.getCentroX(), nodo.getCentroY());
+            */
+            anchoLetras = fm.stringWidth(nodo.dato.toString());
+            g2d.drawString(
+                    nodo.dato.toString(),
+                    nodo.getCentroX() - (anchoLetras / 2),
+                    nodo.getCentroY() + (altoLetras / 4)
+            );
+        }
+    }
+    
+    private void graficarLinea(Graphics2D g2d, ArbolBinario.Nodo<T> nodoHijo) {
+        ArbolBinario.Nodo<T> nodoPadre = arbol.findParent(arbol.getRaiz(), nodoHijo);
+        if (nodoPadre != nodoHijo) {
+            int centroXPadre = nodoPadre.getCentroX();
+            int centroYPadre = nodoPadre.getPosY() + espacioPorNivel;
+            int centroXHijo = nodoHijo.getCentroX();
+            int centroYHijo = nodoHijo.getPosY();
+            g2d.drawLine(centroXPadre, centroYPadre, centroXHijo, centroYHijo);
         }
     }
 
@@ -113,12 +135,6 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         return ajuste;
     }
 
-    private void getTamanioLetras(Graphics2D g2d) {
-        FontMetrics fm = g2d.getFontMetrics();
-        anchoLetras = fm.stringWidth();
-        altoLetras = fm.getHeight();
-    }
-
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -132,12 +148,14 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         posNodo();
         graficarNodos(g2d);
 
+        /*
         g2d.drawString("Ancho: " + ancho, (ajusteHorizontal()), 10);
         g2d.drawString("Alto: " + alto, (ajusteHorizontal()), 22);
         g2d.drawString("Nivel arbol: " + nivelArbol, (ajusteHorizontal()), 34);
         g2d.drawString("Diametro nodo: " + diametro, (ajusteHorizontal()), 46);
         g2d.drawString("Espacio por nivel: " + espacioPorNivel, 200 + (ajusteHorizontal()), 10);
         g2d.drawString("Cantidad nodos arbol: " + cantidadNodos, 200 + (ajusteHorizontal()), 22);
+        */
     }
 }
 

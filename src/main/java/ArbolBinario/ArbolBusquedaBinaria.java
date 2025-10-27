@@ -171,7 +171,7 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
         return null; // retorna null si no se cumple ninguna de las anteriores, en ese caso no existe el dato
     }
 
-    private Nodo<T> findParent(Nodo<T> raiz, Nodo<T> findNodo) {
+    public Nodo<T> findParent(Nodo<T> raiz, Nodo<T> findNodo) {
         Nodo<T> derecho = raiz.derecho;
         Nodo<T> izquierdo = raiz.izquierdo;
         if (raiz == findNodo) {
