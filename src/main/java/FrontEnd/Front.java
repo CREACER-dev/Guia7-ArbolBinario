@@ -20,19 +20,7 @@ public class Front extends javax.swing.JFrame {
     public Front() {
         setUndecorated(true);
         initComponents();
-        //prueba();
         initMyComponents();
-    }
-
-    private void prueba() {
-        //arbolEntero = new ArbolBusquedaBinaria<>();
-        Integer[] numeros = new Integer[]{
-            28, 55, 70, 13, 33, 60, 90, 76, 5, 20, 30, 38, 63, 80, 100, 2, 10, 18, 25, 35, 40, 65, 75, 95, 1000, 1, 0
-        };
-
-        for (int i = 0; i < numeros.length; i++) {
-            arbolEntero.insert(numeros[i]);
-        }
     }
 
     private void initMyComponents() {
@@ -525,31 +513,17 @@ public class Front extends javax.swing.JFrame {
             case "Insertar dato":
                 arbolEntero.insert(Integer.parseInt(temp));
                 validarEstado();
-                //prueba();
                 break;
             case "Buscar dato":
-
+                if (arbolEntero.search(Integer.parseInt(temp)) != null) {
+                    ArbolBinario.Nodo<Integer> nodoEncontrado = arbolEntero.search(Integer.parseInt(temp));
+                    JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato encontrado!", "Alerta", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato no encontrado en e arbol (" + temp + ")", "Alerta", JOptionPane.WARNING_MESSAGE);
+                }
                 break;
             case "Borrar dato":
-
-                break;
-            case "Altura del árbol":
-
-                break;
-            case "Nivel de un número":
-
-                break;
-            case "Recorrer In-Orden":
-
-                break;
-            case "Recorrer Pre-Orden":
-
-                break;
-            case "Recorrer Post-Orden":
-
-                break;
-            case "Recorrer Level-Orden":
-
+                
                 break;
         }
     }//GEN-LAST:event_jButtonRunIntegerActionPerformed

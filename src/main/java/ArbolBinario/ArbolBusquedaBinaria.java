@@ -215,7 +215,7 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
         }
         return pos;
     }
-    
+
     /*
     public int findPosNodo(T dato) {
     Nodo<T> nodo = search(dato);
@@ -236,8 +236,7 @@ private int findPosNodo(Nodo<T> raiz, T dato, int pos, int nivelRestante) {
         return findPosNodo(raiz.derecho, dato, pos * 2, nivelRestante - 1);
     }
 }
-    */
-
+     */
     /**
      * Método público para recorrer el árbol binario en orden (Izquierda – Raiz
      * – Derecha)

@@ -2,6 +2,8 @@ package FrontEnd;
 
 import java.awt.Dimension;
 import java.awt.Point;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JPanel;
 
 public class Board extends javax.swing.JFrame {
@@ -14,7 +16,7 @@ public class Board extends javax.swing.JFrame {
     public Board() {
         initComponents();
     }
-    
+
     public Board(Front principal, ArbolBinario.ArbolBusquedaBinaria<Integer> arbolEntero, ArbolBinario.ArbolBusquedaBinaria<String> arbolArreglo) {
         initComponents();
         this.arbolEntero = arbolEntero;
@@ -27,19 +29,18 @@ public class Board extends javax.swing.JFrame {
         jPanel1.removeAll();
         jPanel1.add(printBoard);
         jPanel1.revalidate();
-        jPanel1.repaint();
     }
-    
+
     public void graficarArreglo() {
         ArbolPrint<String> printBoard = new ArbolPrint<>(arbolArreglo);
         jPanel1.add(printBoard);
         jPanel1.repaint();
     }
-    
+
     public JPanel getJPanelPrincipal() {
         return jPanel1;
     }
-    
+
     private void resize() {
         Point posBoard = this.getLocation();
         Dimension tamBoard = this.getSize();
@@ -54,7 +55,6 @@ public class Board extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(1000, 1000));
         setMinimumSize(new java.awt.Dimension(800, 600));
         addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentHidden(java.awt.event.ComponentEvent evt) {
@@ -71,7 +71,6 @@ public class Board extends javax.swing.JFrame {
             }
         });
 
-        jPanel1.setMaximumSize(new java.awt.Dimension(1000, 900));
         jPanel1.setMinimumSize(new java.awt.Dimension(800, 600));
         jPanel1.setPreferredSize(new java.awt.Dimension(800, 600));
         jPanel1.setLayout(new java.awt.BorderLayout());

@@ -23,4 +23,9 @@ public class Validar {
         }
         return false;
     }
+    
+    public static boolean validarString() {
+        
+        return false;
+    }
 }

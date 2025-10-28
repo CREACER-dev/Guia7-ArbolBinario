@@ -1,18 +1,21 @@
 package ArbolBinario;
 
+import java.awt.Color;
+
 public class Nodo<T> {
     
     public T dato;
     public Nodo<T> izquierdo;
     public Nodo<T> derecho;
     
-    int posX;
-    int posY;
-    int diametro;
-    int centroX;
-    int centroY;
-    int posInLevel;
-    int espacioPorNivel;
+    private int posX;
+    private int posY;
+    private int diametro;
+    private int centroX;
+    private int centroY;
+    private int posInLevel;
+    private int espacioPorNivel;
+    private Color color;
     
     public Nodo(T dato) {
         this.dato = dato;
@@ -20,12 +23,13 @@ public class Nodo<T> {
         this.derecho = null;
     }
     
-    public void setDatosPos( int posInLevel, int posX, int posY, int diametro, int espacioPorNivel){
+    public void setDatosPos( int posInLevel, int posX, int posY, int diametro, int espacioPorNivel, Color color){
         this.posInLevel = posInLevel;
         this.posX = posX;
         this.posY = posY;
         this.diametro = diametro;
         this.espacioPorNivel = espacioPorNivel;
+        this.color = color;
         getCentro();
     }
     
@@ -56,5 +60,9 @@ public class Nodo<T> {
     
     public int getEspacioPorNivel() {
         return espacioPorNivel;
+    }
+    
+    public Color getColor() {
+        return color;
     }
 }

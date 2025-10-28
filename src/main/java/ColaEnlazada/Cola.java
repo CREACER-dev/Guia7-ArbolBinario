@@ -34,6 +34,17 @@ public class Cola<T> {
         primero = ultimo = new Nodo<>(dato);
         tamanio++;
     }
+    
+    /**
+     * Método para cargar varios datos a la vez
+     * @param datos Recibe un arreglo de datos tipo T
+     */
+    public Cola(T[] datos) {
+        this();
+        for (T dato : datos) {
+            this.queue(dato);
+        }
+    }
 
     /**
      * Metodo constructo encargado de crear una instancia de cola si se ingresa

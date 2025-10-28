@@ -5,9 +5,12 @@ import java.awt.Graphics2D;
 import javax.swing.JPanel;
 import ColaEnlazada.Cola;
 import ArbolBinario.ArbolBusquedaBinaria;
+import java.awt.Color;
 import java.awt.FontMetrics;
 import java.util.HashMap;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Random;
 
 public class ArbolPrint<T extends Comparable<T>> extends JPanel {
 
@@ -17,12 +20,25 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
     private int diametro;
     private int espacioPorNivel;
     private int cantidadNodos;
+    private ArrayList<Color> colors;
     private HashMap<Integer, ArrayList<ArbolBinario.Nodo<T>>> ordenPorNivel;
     private ArbolBusquedaBinaria<T> arbol;
 
     public ArbolPrint(ArbolBusquedaBinaria<T> arbol) {
         this.arbol = arbol;
         ordenPorNivel = new HashMap<>();
+        colors = new ArrayList<>(Arrays.asList(
+                Color.decode("#64B5F6"),
+                Color.decode("#81C784"),
+                Color.decode("#FFB74D"),
+                Color.decode("#BA68C8"),
+                Color.decode("#4DB6AC"),
+                Color.decode("#FF8A65"),
+                Color.decode("#7986CB"),
+                Color.decode("#A1887F"),
+                Color.decode("#4FC3F7"),
+                Color.decode("#AED581")
+        ));
         nivelArbol = arbol.height();
         cantidadNodos = getCantidadNodos();
         ordenarPorNivel();
@@ -49,11 +65,12 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
 
     private void posNodo() {
         for (Integer nivel : ordenPorNivel.keySet()) {
+            Color colorTemp = colors.get(nivel);
             for (ArbolBinario.Nodo<T> nodo : ordenPorNivel.get(nivel)) {
                 int posInLevel = arbol.findPosNodo(arbol.getRaiz(), nodo, 1);
                 int posX = getPosX(nivel, posInLevel);
                 int posY = getPosY(nivel);
-                nodo.setDatosPos(posInLevel, posX, posY, diametro, espacioPorNivel);
+                nodo.setDatosPos(posInLevel, posX, posY, diametro, espacioPorNivel, colorTemp);
             }
         }
     }
@@ -65,22 +82,10 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         Cola<ArbolBinario.Nodo<T>> temp = arbol.levelOrder();
         while (!temp.isEmpty()) {
             ArbolBinario.Nodo<T> nodo = temp.dequeue().getDato();
-            g2d.drawRect(nodo.getPosX(), nodo.getPosY(), diametro, espacioPorNivel);
+            g2d.setColor(nodo.getColor());
+            g2d.fillOval(nodo.getPosX(), nodo.getPosY(), diametro, espacioPorNivel);
+            g2d.setColor(Color.BLACK);
             graficarLinea(g2d, nodo);
-            /* Se comentan línas de prueba para centrar las letras
-            g2d.drawLine(
-                    nodo.getCentroX(),
-                    nodo.getPosY(),
-                    nodo.getCentroX(),
-                    nodo.getPosY() + espacioPorNivel
-            );
-            g2d.drawLine(
-                    nodo.getPosX(),
-                    nodo.getCentroY(),
-                    nodo.getPosX() + diametro,
-                    nodo.getCentroY()
-            );
-            */
             anchoLetras = fm.stringWidth(nodo.dato.toString());
             g2d.drawString(
                     nodo.dato.toString(),
@@ -89,7 +94,7 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
             );
         }
     }
-    
+
     private void graficarLinea(Graphics2D g2d, ArbolBinario.Nodo<T> nodoHijo) {
         ArbolBinario.Nodo<T> nodoPadre = arbol.findParent(arbol.getRaiz(), nodoHijo);
         if (nodoPadre != nodoHijo) {
@@ -97,7 +102,9 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
             int centroYPadre = nodoPadre.getPosY() + espacioPorNivel;
             int centroXHijo = nodoHijo.getCentroX();
             int centroYHijo = nodoHijo.getPosY();
-            g2d.drawLine(centroXPadre, centroYPadre, centroXHijo, centroYHijo);
+            g2d.drawLine(centroXPadre, centroYPadre, centroXPadre, centroYPadre + (espacioPorNivel / 2));
+            g2d.drawLine(centroXPadre, centroYPadre + (espacioPorNivel / 2), centroXHijo, centroYPadre + (espacioPorNivel / 2));
+            g2d.drawLine(centroXHijo, centroYHijo - (espacioPorNivel / 2), centroXHijo, centroYHijo);
         }
     }
 
@@ -141,46 +148,10 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         ancho = (getWidth() - 20) - ((getWidth() - 20) % cantidadNodos);
         alto = (getHeight() - 20) - ((getHeight() - 20) % ((2 * nivelArbol) + 1));
-        diametro = getDiametro();
         espacioPorNivel = alto / ((2 * nivelArbol) + 1);
+        diametro = getDiametro();
 
-        //dividirTablero(g2d);
         posNodo();
         graficarNodos(g2d);
-
-        /*
-        g2d.drawString("Ancho: " + ancho, (ajusteHorizontal()), 10);
-        g2d.drawString("Alto: " + alto, (ajusteHorizontal()), 22);
-        g2d.drawString("Nivel arbol: " + nivelArbol, (ajusteHorizontal()), 34);
-        g2d.drawString("Diametro nodo: " + diametro, (ajusteHorizontal()), 46);
-        g2d.drawString("Espacio por nivel: " + espacioPorNivel, 200 + (ajusteHorizontal()), 10);
-        g2d.drawString("Cantidad nodos arbol: " + cantidadNodos, 200 + (ajusteHorizontal()), 22);
-        */
     }
 }
-
-/*
-    private void dividirTablero(Graphics2D g2d) {
-        int niveles = (2 * nivelArbol) + 1;
-        for (int i = 1; i <= niveles; i++) {
-            g2d.drawString(Integer.toString(i), (ajusteHorizontal() / 2), (ajusteVertical() / 2) + (espacioPorNivel * i));
-        }
-        for (int i = 1; i <= cantidadNodos; i++) {
-            g2d.drawString(Integer.toString(i + 1), (ajusteHorizontal() / 2) + (diametro * i), (ajusteVertical() / 2) + 10);
-        }
-        g2d.drawRect(ajusteHorizontal() / 2, ajusteVertical() / 2, ancho, alto);
-        for (int nivel = 0; nivel <= nivelArbol; nivel++) {
-            int numeroNodo = 1;
-            int divisionNivel = (int) Math.pow(2, (nivel + 1));
-            int resto = (int) Math.pow(2, (nivel + 1)) - 1;
-            while (numeroNodo <= Math.pow(2, nivel)) {
-                int temp = (numeroNodo - 1) * 2;
-                int posX = (ajusteHorizontal() / 2) + (((cantidadNodos - resto) / divisionNivel) * (diametro * (numeroNodo + (numeroNodo - 1)))) + (diametro * temp);
-                int posY = (ajusteVertical() / 2) + (espacioPorNivel * (nivel * 2));
-                g2d.drawRect(posX, posY, diametro, espacioPorNivel);
-                numeroNodo++;
-            }
-        }
-        g2d.fillRect(getPosX(0, 1), getPosY(0), diametro, espacioPorNivel);
-    }
- */
