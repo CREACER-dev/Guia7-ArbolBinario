@@ -2,8 +2,6 @@ package FrontEnd;
 
 import java.awt.Dimension;
 import java.awt.Point;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JPanel;
 
 public class Board extends javax.swing.JFrame {
@@ -33,8 +31,9 @@ public class Board extends javax.swing.JFrame {
 
     public void graficarArreglo() {
         ArbolPrint<String> printBoard = new ArbolPrint<>(arbolArreglo);
+        jPanel1.removeAll();
         jPanel1.add(printBoard);
-        jPanel1.repaint();
+        jPanel1.revalidate();
     }
 
     public JPanel getJPanelPrincipal() {

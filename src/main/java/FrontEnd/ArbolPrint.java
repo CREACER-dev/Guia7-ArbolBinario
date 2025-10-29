@@ -10,7 +10,6 @@ import java.awt.FontMetrics;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Random;
 
 public class ArbolPrint<T extends Comparable<T>> extends JPanel {
 
