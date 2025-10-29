@@ -699,7 +699,7 @@ public class Front extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "El dato ya existe en el arbol (" + temp + ").", "Alerta!!", JOptionPane.WARNING_MESSAGE);
                         break;
                     }
-                    arbolArreglo.insert(aux);
+                    arbolArreglo.insertLevelOrder(aux);
                     validarEstado();
                     break;
                 case "Buscar dato":

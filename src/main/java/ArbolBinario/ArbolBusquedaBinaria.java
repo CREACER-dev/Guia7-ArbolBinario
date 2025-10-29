@@ -51,20 +51,55 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
             raiz = new Nodo<T>(dato);
             return;
         }
-        insertDato(raiz, dato);
+        insert(raiz, dato);
     }
 
-    private Nodo<T> insertDato(Nodo<T> nodo, T dato) {
+    private Nodo<T> insert(Nodo<T> nodo, T dato) {
         Nodo<T> nuevo = new Nodo<>(dato);
         if (nodo == null) {
             return nuevo;
         }
         if (dato.compareTo(nodo.dato) > 0) {
-            nodo.derecho = insertDato(nodo.derecho, dato);
+            nodo.derecho = insert(nodo.derecho, dato);
         } else {
-            nodo.izquierdo = insertDato(nodo.izquierdo, dato);
+            nodo.izquierdo = insert(nodo.izquierdo, dato);
         }
         return nodo;
+    }
+
+    /**
+     * Método para insertar datos en orden InOrder
+     *
+     * @param dato
+     */
+    public void insertLevelOrder(T dato) {
+        Nodo<T> nuevo = new Nodo<>(dato);
+
+        if (raiz == null) {
+            raiz = nuevo;
+            return;
+        }
+
+        Cola<Nodo<T>> cola = new Cola<>();
+        cola.queue(raiz);
+
+        while (!cola.isEmpty()) {
+            Nodo<T> actual = cola.dequeue().getDato();
+
+            if (actual.izquierdo == null) {
+                actual.izquierdo = nuevo;
+                return;
+            } else {
+                cola.queue(actual.izquierdo);
+            }
+
+            if (actual.derecho == null) {
+                actual.derecho = nuevo;
+                return;
+            } else {
+                cola.queue(actual.derecho);
+            }
+        }
     }
 
     /**
