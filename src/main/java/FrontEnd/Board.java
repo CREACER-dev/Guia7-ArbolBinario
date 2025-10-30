@@ -7,15 +7,15 @@ import javax.swing.JPanel;
 public class Board extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Board.class.getName());
-    private ArbolBinario.ArbolBusquedaBinaria<Integer> arbolEntero;
-    private ArbolBinario.ArbolBusquedaBinaria<String> arbolArreglo;
+    private ArbolBusqueda.ArbolBusquedaBinaria<Integer> arbolEntero;
+    private ArbolCompleto.ArbolBinarioCompleto<String> arbolArreglo;
     private Front principal;
 
     public Board() {
         initComponents();
     }
 
-    public Board(Front principal, ArbolBinario.ArbolBusquedaBinaria<Integer> arbolEntero, ArbolBinario.ArbolBusquedaBinaria<String> arbolArreglo) {
+    public Board(Front principal, ArbolBusqueda.ArbolBusquedaBinaria<Integer> arbolEntero, ArbolCompleto.ArbolBinarioCompleto<String> arbolArreglo) {
         initComponents();
         this.arbolEntero = arbolEntero;
         this.arbolArreglo = arbolArreglo;
@@ -23,14 +23,14 @@ public class Board extends javax.swing.JFrame {
     }
 
     public void graficarEntero() {
-        ArbolPrint<Integer> printBoard = new ArbolPrint<>(arbolEntero);
+        ArbolBusquedaPrint<Integer> printBoard = new ArbolBusquedaPrint<>(arbolEntero);
         jPanel1.removeAll();
         jPanel1.add(printBoard);
         jPanel1.revalidate();
     }
 
     public void graficarArreglo() {
-        ArbolPrint<String> printBoard = new ArbolPrint<>(arbolArreglo);
+        ArbolCompletoPrint<String> printBoard = new ArbolCompletoPrint<>(arbolArreglo);
         jPanel1.removeAll();
         jPanel1.add(printBoard);
         jPanel1.revalidate();

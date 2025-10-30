@@ -413,7 +413,7 @@
                         <Component class="javax.swing.JComboBox" name="jComboBoxString">
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-                              <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(new String[] {&#xa;    &quot;Seleccionar&quot;,&#xa;    &quot;Insertar dato&quot;,&#xa;    &quot;Buscar dato&quot;,&#xa;    &quot;Borrar dato&quot;,&#xa;    &quot;Altura del &#xe1;rbol&quot;,&#xa;    &quot;Nivel de un n&#xfa;mero&quot;,&#xa;    &quot;Recorrer In-Orden&quot;,&#xa;    &quot;Recorrer Pre-Orden&quot;,&#xa;    &quot;Recorrer Post-Orden&quot;,&#xa;    &quot;Recorrer Level-Orden&quot;&#xa;})" type="code"/>
+                              <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(new String[] {&#xa;    &quot;Seleccionar&quot;,&#xa;    &quot;Insertar dato&quot;,&#xa;    &quot;Borrar dato&quot;,&#xa;    &quot;Altura del &#xe1;rbol&quot;,&#xa;    &quot;Recorrer In-Orden&quot;,&#xa;    &quot;Recorrer Pre-Orden&quot;,&#xa;    &quot;Recorrer Post-Orden&quot;,&#xa;    &quot;Recorrer Level-Orden&quot;&#xa;})" type="code"/>
                             </Property>
                           </Properties>
                           <Events>

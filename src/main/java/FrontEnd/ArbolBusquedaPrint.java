@@ -4,14 +4,14 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import javax.swing.JPanel;
 import ColaEnlazada.Cola;
-import ArbolBinario.ArbolBusquedaBinaria;
+import ArbolBusqueda.ArbolBusquedaBinaria;
 import java.awt.Color;
 import java.awt.FontMetrics;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class ArbolPrint<T extends Comparable<T>> extends JPanel {
+public class ArbolBusquedaPrint<T extends Comparable<T>> extends JPanel {
 
     private int ancho;
     private int alto;
@@ -20,10 +20,10 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
     private int espacioPorNivel;
     private int cantidadNodos;
     private ArrayList<Color> colors;
-    private HashMap<Integer, ArrayList<ArbolBinario.Nodo<T>>> ordenPorNivel;
+    private HashMap<Integer, ArrayList<ArbolBusqueda.Nodo<T>>> ordenPorNivel;
     private ArbolBusquedaBinaria<T> arbol;
 
-    public ArbolPrint(ArbolBusquedaBinaria<T> arbol) {
+    public ArbolBusquedaPrint(ArbolBusquedaBinaria<T> arbol) {
         this.arbol = arbol;
         ordenPorNivel = new HashMap<>();
         colors = new ArrayList<>(Arrays.asList(
@@ -44,13 +44,13 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
     }
 
     private void ordenarPorNivel() {
-        Cola<ArbolBinario.Nodo<T>> temp = arbol.levelOrder();
+        Cola<ArbolBusqueda.Nodo<T>> temp = arbol.levelOrder();
         for (int i = 0; i <= arbol.height(); i++) {
-            ArrayList<ArbolBinario.Nodo<T>> arrayTemp = new ArrayList<>();
+            ArrayList<ArbolBusqueda.Nodo<T>> arrayTemp = new ArrayList<>();
             int depth = i;
             while (depth == i) {
                 try {
-                    ArbolBinario.Nodo<T> nodo = temp.dequeue().getDato();
+                    ArbolBusqueda.Nodo<T> nodo = temp.dequeue().getDato();
                     arrayTemp.add(nodo);
                     depth = arbol.depth(temp.peek().getDato().dato);
                 } catch (java.lang.RuntimeException ex) {
@@ -65,7 +65,7 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
     private void posNodo() {
         for (Integer nivel : ordenPorNivel.keySet()) {
             Color colorTemp = colors.get(nivel);
-            for (ArbolBinario.Nodo<T> nodo : ordenPorNivel.get(nivel)) {
+            for (ArbolBusqueda.Nodo<T> nodo : ordenPorNivel.get(nivel)) {
                 int posInLevel = arbol.findPosNodo(arbol.getRaiz(), nodo, 1);
                 int posX = getPosX(nivel, posInLevel);
                 int posY = getPosY(nivel);
@@ -78,9 +78,9 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         FontMetrics fm = g2d.getFontMetrics();
         int altoLetras = fm.getHeight();
         int anchoLetras;
-        Cola<ArbolBinario.Nodo<T>> temp = arbol.levelOrder();
+        Cola<ArbolBusqueda.Nodo<T>> temp = arbol.levelOrder();
         while (!temp.isEmpty()) {
-            ArbolBinario.Nodo<T> nodo = temp.dequeue().getDato();
+            ArbolBusqueda.Nodo<T> nodo = temp.dequeue().getDato();
             g2d.setColor(nodo.getColor());
             g2d.fillOval(nodo.getPosX(), nodo.getPosY(), diametro, espacioPorNivel);
             g2d.setColor(Color.BLACK);
@@ -94,8 +94,8 @@ public class ArbolPrint<T extends Comparable<T>> extends JPanel {
         }
     }
 
-    private void graficarLinea(Graphics2D g2d, ArbolBinario.Nodo<T> nodoHijo) {
-        ArbolBinario.Nodo<T> nodoPadre = arbol.findParent(arbol.getRaiz(), nodoHijo);
+    private void graficarLinea(Graphics2D g2d, ArbolBusqueda.Nodo<T> nodoHijo) {
+        ArbolBusqueda.Nodo<T> nodoPadre = arbol.findParent(arbol.getRaiz(), nodoHijo);
         if (nodoPadre != nodoHijo) {
             int centroXPadre = nodoPadre.getCentroX();
             int centroYPadre = nodoPadre.getPosY() + espacioPorNivel;

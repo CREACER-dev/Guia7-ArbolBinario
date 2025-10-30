@@ -1,4 +1,4 @@
-package ArbolBinario;
+package ArbolBusqueda;
 
 import ColaEnlazada.Cola;
 

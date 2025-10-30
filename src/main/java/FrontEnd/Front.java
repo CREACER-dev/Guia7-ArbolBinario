@@ -1,6 +1,6 @@
 package FrontEnd;
 
-import ArbolBinario.ArbolBusquedaBinaria;
+import ArbolBusqueda.ArbolBusquedaBinaria;
 import ColaEnlazada.Cola;
 import java.awt.CardLayout;
 import java.awt.Dimension;
@@ -12,7 +12,7 @@ import Common.*;
 public class Front extends javax.swing.JFrame {
 
     private ArbolBusquedaBinaria<Integer> arbolEntero;
-    private ArbolBusquedaBinaria<String> arbolArreglo;
+    private ArbolCompleto.ArbolBinarioCompleto<String> arbolArreglo;
     private String selectInteger;
     private String selectString;
     private String enGrafica = "";
@@ -26,7 +26,7 @@ public class Front extends javax.swing.JFrame {
 
     private void initMyComponents() {
         arbolEntero = new ArbolBusquedaBinaria<>();
-        arbolArreglo = new ArbolBusquedaBinaria<>();
+        arbolArreglo = new ArbolCompleto.ArbolBinarioCompleto<>();
         setResizable(false);
         board = new Board(this, arbolEntero, arbolArreglo);
         Point posBoard = board.getLocation();
@@ -53,10 +53,22 @@ public class Front extends javax.swing.JFrame {
         }
     }
 
-    private <T> String convertString(Cola<ArbolBinario.Nodo<T>> orden) {
+    private <T> String convertStringBusqueda(Cola<ArbolBusqueda.Nodo<T>> orden) {
         StringBuilder temp = new StringBuilder();
         while (!orden.isEmpty()) {
-            ArbolBinario.Nodo<T> nodo = orden.dequeue().getDato();
+            ArbolBusqueda.Nodo<T> nodo = orden.dequeue().getDato();
+            String dato = nodo.dato.toString();
+            temp.append(dato);
+            temp.append(", ");
+        }
+        temp.setLength(temp.length() - 2);
+        return temp.toString();
+    }
+
+    private <T> String convertStringCompleto(Cola<ArbolCompleto.Nodo<T>> orden) {
+        StringBuilder temp = new StringBuilder();
+        while (!orden.isEmpty()) {
+            ArbolCompleto.Nodo<T> nodo = orden.dequeue().getDato();
             String dato = nodo.dato.toString();
             temp.append(dato);
             temp.append(", ");
@@ -310,10 +322,8 @@ public class Front extends javax.swing.JFrame {
         jComboBoxString.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
             "Seleccionar",
             "Insertar dato",
-            "Buscar dato",
             "Borrar dato",
             "Altura del árbol",
-            "Nivel de un número",
             "Recorrer In-Orden",
             "Recorrer Pre-Orden",
             "Recorrer Post-Orden",
@@ -484,7 +494,7 @@ public class Front extends javax.swing.JFrame {
                 break;
             case "Recorrer In-Orden":
                 try {
-                    String orden = convertString(arbolEntero.inOrder());
+                    String orden = convertStringBusqueda(arbolEntero.inOrder());
                     jTextAreaInteger.setText(orden);
                     cambioCard(jPanelCardInteger, "textAreaInteger");
                 } catch (java.lang.RuntimeException ex) {
@@ -494,7 +504,7 @@ public class Front extends javax.swing.JFrame {
                 break;
             case "Recorrer Pre-Orden":
                 try {
-                    String orden = convertString(arbolEntero.preOrder());
+                    String orden = convertStringBusqueda(arbolEntero.preOrder());
                     jTextAreaInteger.setText(orden);
                     cambioCard(jPanelCardInteger, "textAreaInteger");
                 } catch (java.lang.RuntimeException ex) {
@@ -504,7 +514,7 @@ public class Front extends javax.swing.JFrame {
                 break;
             case "Recorrer Post-Orden":
                 try {
-                    String orden = convertString(arbolEntero.postOrder());
+                    String orden = convertStringBusqueda(arbolEntero.postOrder());
                     jTextAreaInteger.setText(orden);
                     cambioCard(jPanelCardInteger, "textAreaInteger");
                 } catch (java.lang.RuntimeException ex) {
@@ -514,7 +524,7 @@ public class Front extends javax.swing.JFrame {
                 break;
             case "Recorrer Level-Orden":
                 try {
-                    String orden = convertString(arbolEntero.levelOrder());
+                    String orden = convertStringBusqueda(arbolEntero.levelOrder());
                     jTextAreaInteger.setText(orden);
                     cambioCard(jPanelCardInteger, "textAreaInteger");
                 } catch (java.lang.RuntimeException ex) {
@@ -565,7 +575,7 @@ public class Front extends javax.swing.JFrame {
                     break;
                 case "Buscar dato":
                     if (arbolEntero.search(Integer.parseInt(temp)) != null) {
-                        ArbolBinario.Nodo<Integer> nodoEncontrado = arbolEntero.search(Integer.parseInt(temp));
+                        ArbolBusqueda.Nodo<Integer> nodoEncontrado = arbolEntero.search(Integer.parseInt(temp));
                         JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato encontrado!", "Alerta", JOptionPane.INFORMATION_MESSAGE);
                     } else {
                         JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato no encontrado en el arbol (" + temp + ")", "Alerta", JOptionPane.WARNING_MESSAGE);
@@ -601,9 +611,6 @@ public class Front extends javax.swing.JFrame {
             case "Insertar dato":
                 cambioCard(jPanelCardString, "runString");
                 break;
-            case "Buscar dato":
-                cambioCard(jPanelCardString, "runString");
-                break;
             case "Borrar dato":
                 cambioCard(jPanelCardString, "runString");
                 break;
@@ -617,12 +624,9 @@ public class Front extends javax.swing.JFrame {
                     JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "El arbol se encuentra vacío", "Alerta", JOptionPane.WARNING_MESSAGE);
                 }
                 break;
-            case "Nivel de un número":
-                cambioCard(jPanelCardString, "runString");
-                break;
             case "Recorrer In-Orden":
                 try {
-                    String orden = convertString(arbolArreglo.inOrder());
+                    String orden = convertStringCompleto(arbolArreglo.inOrder());
                     jTextAreaString.setText(orden);
                     cambioCard(jPanelCardString, "texAreaString");
                 } catch (java.lang.RuntimeException ex) {
@@ -632,7 +636,7 @@ public class Front extends javax.swing.JFrame {
                 break;
             case "Recorrer Pre-Orden":
                 try {
-                    String orden = convertString(arbolArreglo.preOrder());
+                    String orden = convertStringCompleto(arbolArreglo.preOrder());
                     jTextAreaString.setText(orden);
                     cambioCard(jPanelCardString, "texAreaString");
                 } catch (java.lang.RuntimeException ex) {
@@ -642,7 +646,7 @@ public class Front extends javax.swing.JFrame {
                 break;
             case "Recorrer Post-Orden":
                 try {
-                    String orden = convertString(arbolArreglo.postOrder());
+                    String orden = convertStringCompleto(arbolArreglo.postOrder());
                     jTextAreaString.setText(orden);
                     cambioCard(jPanelCardString, "texAreaString");
                 } catch (java.lang.RuntimeException ex) {
@@ -652,7 +656,7 @@ public class Front extends javax.swing.JFrame {
                 break;
             case "Recorrer Level-Orden":
                 try {
-                    String orden = convertString(arbolArreglo.levelOrder());
+                    String orden = convertStringCompleto(arbolArreglo.levelOrder());
                     jTextAreaString.setText(orden);
                     cambioCard(jPanelCardString, "texAreaString");
                 } catch (java.lang.RuntimeException ex) {
@@ -695,37 +699,13 @@ public class Front extends javax.swing.JFrame {
         try {
             switch (selectString) {
                 case "Insertar dato":
-                    if (!arbolArreglo.isEmpty() && arbolArreglo.search(aux) != null) {
-                        JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "El dato ya existe en el arbol (" + temp + ").", "Alerta!!", JOptionPane.WARNING_MESSAGE);
-                        break;
-                    }
-                    arbolArreglo.insertLevelOrder(aux);
+                    arbolArreglo.insert(aux);
                     validarEstado();
                     break;
-                case "Buscar dato":
-                    if (arbolArreglo.search(aux) != null) {
-                        ArbolBinario.Nodo<String> nodoEncontrado = arbolArreglo.search(aux);
-                        JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato encontrado!", "Alerta", JOptionPane.INFORMATION_MESSAGE);
-                    } else {
-                        JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato no encontrado en el arbol (" + temp + ")", "Alerta", JOptionPane.WARNING_MESSAGE);
-                    }
-                    break;
                 case "Borrar dato":
-                    if (arbolArreglo.search(aux) != null) {
-                        arbolArreglo.removeNode(aux);
-                        validarEstado();
-                        JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Se eliminó el valor " + temp, "Alerta", JOptionPane.INFORMATION_MESSAGE);
-                    } else {
-                        JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato no encontrado en el arbol (" + temp + ")", "Alerta", JOptionPane.WARNING_MESSAGE);
-                    }
-                    break;
-                case "Nivel de un número":
-                    if (arbolArreglo.search(aux) != null) {
-                        int nivel = arbolArreglo.depth(aux);
-                        JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "El nivel de " + temp + " es " + nivel, "Alerta", JOptionPane.INFORMATION_MESSAGE);
-                    } else {
-                        JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Dato no encontrado en el arbol (" + temp + ")", "Alerta", JOptionPane.WARNING_MESSAGE);
-                    }
+                    arbolArreglo.removeNode(aux);
+                    validarEstado();
+                    JOptionPane.showMessageDialog(board.getJPanelPrincipal(), "Se eliminó el valor " + temp, "Alerta", JOptionPane.INFORMATION_MESSAGE);
                     break;
             }
         } catch (java.lang.RuntimeException ex) {
