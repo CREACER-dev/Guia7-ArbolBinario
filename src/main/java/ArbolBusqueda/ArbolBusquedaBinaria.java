@@ -138,7 +138,7 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
      * que se quiera implementar
      */
     public boolean removeNode(T dato) {
-        if (isEmpty()) {
+        if (this.isEmpty()) {
             throw new RuntimeException("El arbol se encuentra vacío");
         }
         Nodo<T> nodoRemove = search(dato);
@@ -152,7 +152,12 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
     private void removeNode(Nodo<T> nodoRemove) {
         Nodo<T> nodoSucesor;
         if (nodoRemove.derecho != null) {
-            nodoSucesor = nodoSucesor(nodoRemove.derecho);
+            nodoSucesor = sucesorDerecha(nodoRemove.derecho);
+            T dato = nodoSucesor.dato;
+            removeNode(nodoSucesor);
+            nodoRemove.dato = dato;
+        } else if (nodoRemove.derecho == null && nodoRemove.izquierdo != null) {
+            nodoSucesor = sucesorIzquierda(nodoRemove.izquierdo);
             T dato = nodoSucesor.dato;
             removeNode(nodoSucesor);
             nodoRemove.dato = dato;
@@ -168,10 +173,18 @@ public class ArbolBusquedaBinaria<T extends Comparable<T>> {
         }
     }
 
-    private Nodo<T> nodoSucesor(Nodo<T> nodo) {
+    private Nodo<T> sucesorDerecha(Nodo<T> nodo) {
         Nodo<T> temp = nodo;
         if (nodo.izquierdo != null) {
-            temp = nodoSucesor(nodo.izquierdo);
+            temp = sucesorDerecha(nodo.izquierdo);
+        }
+        return temp;
+    }
+
+    private Nodo<T> sucesorIzquierda(Nodo<T> nodo) {
+        Nodo<T> temp = nodo;
+        if (nodo.derecho != null) {
+            temp = sucesorIzquierda(nodo.derecho);
         }
         return temp;
     }
